@@ -1,5 +1,5 @@
 name: hermes-lang-he
-version: 0.1.0
+version: 0.1.1
 description: Hebrew (עברית) language pack for Hermes (CLI, gateway, TUI and Desktop) — text-only, no code, no network
 requires_hermes: ">=0.21.6"
 provides_locales:

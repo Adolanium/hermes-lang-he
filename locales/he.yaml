@@ -1,6 +1,6 @@
 # Hebrew (עברית) catalog for Hermes core strings (CLI, gateway, tools, tips).
-# keys: 3486 core keys from hermes-agent 47b23fa048
-# translated: 3396
+# keys: 3542 core keys from hermes-agent 2911cdc4aa
+# translated: 3451
 
 approval:
   dangerous_header: '⚠️  פקודה מסוכנת: {description}'
@@ -70,6 +70,9 @@ gateway:
     usage_switch_model: '`/model <name>` — החלפת מודל'
     usage_switch_provider: '`/model <name> --provider <slug>` — החלפת ספק'
     usage_persist: '`/model <name> --global` — שמירה קבועה'
+    usage_reset: '`/model reset` — ניקוי העקיפה של הסשן הזה'
+    reset_done: עקיפת המודל של הסשן נוקתה — עכשיו בשימוש `{model}` (ברירת המחדל של הערוץ/הכללית). היסטוריית השיחה נשמרה.
+    reset_none: אין עקיפת מודל פעילה לסשן — כבר בשימוש `{model}` (ברירת המחדל של הערוץ/הכללית).
     err_skew: 'ה-Gateway הזה מריץ קוד מ-{boot_rev}, אבל העותק בדיסק הוא כעת {disk_rev}. החלפת מודל עלולה לגרום לקריסה בגלל מודול מיושן — יש להפעיל מחדש את ה-Gateway כדי לטעון את הקוד החדש: hermes gateway restart'
     err_switch_failed: ההחלפה למודל {model} נכשלה ({error}); נשארים עם {current}.
     err_config_not_updated: config.yaml לא עודכן ({error})
@@ -136,13 +139,13 @@ gateway:
     branched_thread_many: "⑂ הסתעפות אל **{title}** בשרשור חדש (הועתקו {count} הודעות)\nשרשור: {thread}\nמקור: `{parent}` — הצ'אט הזה נשאר עליו\nענף: `{new}`\nאפשר להשתמש ב-`/branch --here` כדי להסתעף בצ'אט הזה במקום זאת."
     thread_fallback: לא ניתן ליצור כאן שרשור, ולכן הענף החליף את הסשן של הצ'אט הזה.
   commands:
-    usage: 'שימוש: `/commands [page]`'
+    usage: 'שימוש: `/help [page]`'
     skill_header: '⚡ **פקודות מיומנויות**:'
     default_desc: פקודת מיומנות
     none: אין פקודות זמינות.
     header: 📚 **פקודות** ({total} בסך הכול, עמוד {page}/{total_pages})
-    nav_prev: '`/commands {page}` → הקודם'
-    nav_next: הבא ← `/commands {page}`
+    nav_prev: '`/{command} {page}` → הקודם'
+    nav_next: הבא ← `/{command} {page}`
     out_of_range: _(העמוד המבוקש {requested} מחוץ לטווח, מוצג עמוד {page}.)_
   compress:
     not_enough: אין מספיק שיחה לדחיסה (נדרשות לפחות 4 הודעות).
@@ -165,10 +168,13 @@ gateway:
     upload_failed: '✗ העלאת דוח הניפוי נכשלה: {error}'
     header: '**דוח הניפוי הועלה:**'
     auto_delete: ⏱ ההדבקות יימחקו אוטומטית בעוד 6 שעות.
-    full_logs_hint: להעלאת יומנים מלאים, יש להשתמש ב-`hermes debug share` מה-CLI.
+    full_logs_hint: הסיכום הזה לא כולל שורות מהיומן. אם התמיכה צריכה יומנים מלאים, יש להריץ `hermes debug share --nous` מה-CLI (אחסון פרטי).
     share_hint: אפשר לשתף את הקישורים האלה עם צוות Hermes לקבלת תמיכה.
     report_label: דוח
-    local_refused: "`/debug local` שומר את הדוח על המחשב שמריץ את Hermes, ולכן הוא לא זמין מצ'אט. אפשר לשלוח `/debug` כדי להעלות את דוח הסיכום."
+    local_refused: "`/debug local` שומר את הדוח על המחשב שמריץ את Hermes, ולכן הוא לא זמין מצ'אט. אפשר לשלוח `/debug upload` כדי להעלות את דוח הסיכום."
+    upload_hint: שום דבר לא הועלה. אפשר לשלוח `/debug upload` כדי להעלות את דוח הסיכום.
+    upload_hint_local: שום דבר לא הועלה. אפשר לשלוח `/debug upload` כדי להעלות את דוח הסיכום, או `/debug local` כדי לראות אותו כאן.
+    nous_refused: 'שום דבר לא הועלה. העלאות פרטיות ל-Nous לא זמינות מכאן: יש להריץ `hermes debug share --nous` בטרמינל, או להשתמש ב-Send diagnostics באפליקציית הדסקטופ. `/debug upload` מעלה במקום זאת את הסיכום ל-paste ציבורי.'
   deny:
     stale: ❌ הפקודה נדחתה (האישור כבר לא היה בתוקף).
     no_pending: אין פקודה ממתינה לדחייה.
@@ -176,6 +182,9 @@ gateway:
     denied_plural: ❌ הפקודות נדחו ({count} פקודות).
     denied_reason_singular: '❌ הפקודה נדחתה. הסיבה הועברה לסוכן: „{reason}”'
     denied_reason_plural: '❌ הפקודות נדחו ({count} פקודות). הסיבה הועברה לסוכן: „{reason}”'
+  usage_limit:
+    picker_title: 'המשך עם מודל אחר:'
+    switch_choice: מעבר ל-{model} ({note})
   fast:
     not_supported: ⚡ /fast זמין רק למודלים של OpenAI שתומכים בעיבוד בעדיפות (Priority Processing).
     status: "⚡ עיבוד בעדיפות\n\nמצב נוכחי: `{mode}`\n\n_שימוש:_ `/fast <normal|fast|auto|cold|ultrafast|status>`"
@@ -212,7 +221,7 @@ gateway:
   help:
     header: "📖 **פקודות Hermes**\n"
     skill_header: "\n⚡ **פקודות מיומנויות** ({count} פעילות):"
-    more_use_commands: "\n... ועוד {count}. לרשימה המלאה בעמודים יש להשתמש ב-`/commands`."
+    more_use_commands: "\n... ועוד {count}. לרשימה המלאה בעמודים יש להשתמש ב-`/help 1`."
   insights:
     invalid_days: 'ערך --days לא תקין: {value}'
     error: 'שגיאה ביצירת התובנות: {error}'
@@ -297,9 +306,9 @@ gateway:
     more_lines: "\n_... (עוד {count} שורות)_"
     block: "💭 **חשיבה:**\n```\n{reasoning}\n```\n\n{response}"
   reload_mcp:
-    cancelled: 🟡 /reload-mcp בוטל. כלי ה-MCP לא השתנו.
-    always_followup: 'ℹ️ מעכשיו `/reload-mcp` ירוץ בלי אישור. אפשר להפעיל מחדש דרך `approvals.mcp_reload_confirm: true` ב-config.yaml.'
-    confirm_prompt: "⚠️ **אישור /reload-mcp**\n\nטעינה מחדש של שרתי MCP בונה מחדש את ערכת הכלים של הסשן ו**מבטלת את מטמון ההנחיות של הספק** — ההודעה הבאה תשלח מחדש את כל טוקני הקלט.  במודלים עם הקשר ארוך או חשיבה מוגברת זה עלול להיות יקר.\n\nאפשרויות:\n• **אישור חד-פעמי** — טעינה מחדש עכשיו\n• **אישור תמיד** — טעינה מחדש עכשיו והשתקת השאלה הזו לצמיתות\n• **ביטול** — השארת כלי ה-MCP ללא שינוי\n\n_חלופה טקסטואלית: אפשר להשיב `/approve`, `/always` או `/cancel`._"
+    cancelled: 🟡 /reload mcp בוטל. כלי ה-MCP לא השתנו.
+    always_followup: 'ℹ️ מעכשיו `/reload mcp` ירוץ בלי אישור. אפשר להפעיל מחדש דרך `approvals.mcp_reload_confirm: true` ב-config.yaml.'
+    confirm_prompt: "⚠️ **אישור /reload mcp**\n\nטעינה מחדש של שרתי MCP בונה מחדש את ערכת הכלים של הסשן ו**מבטלת את מטמון ההנחיות של הספק** — ההודעה הבאה תשלח מחדש את כל טוקני הקלט.  במודלים עם הקשר ארוך או חשיבה מוגברת זה עלול להיות יקר.\n\nאפשרויות:\n• **אישור חד-פעמי** — טעינה מחדש עכשיו\n• **אישור תמיד** — טעינה מחדש עכשיו והשתקת השאלה הזו לצמיתות\n• **ביטול** — השארת כלי ה-MCP ללא שינוי\n\n_חלופה טקסטואלית: אפשר להשיב `/approve`, `/always` או `/cancel`._"
     header: "🔄 **שרתי MCP נטענו מחדש**\n"
     reconnected: '♻️ חוברו מחדש: {names}'
     added: '➕ נוספו: {names}'
@@ -322,6 +331,7 @@ gateway:
     title_error_untitled: "\n⚠️ {error} — הסשן התחיל ללא כותרת."
     title_empty_untitled: "\n⚠️ הכותרת ריקה אחרי הניקוי — הסשן התחיל ללא כותרת."
     tip: "\n✦ טיפ: {tip}"
+    paused_left: "\n⚠️ הודעות שנשלחו בזמן שהשיחה הקודמת הייתה מושהית ({count}) עדיין שמורות בשיחה הקודמת ולא נענו. כדי להריץ אותן: /resume {session_id}, ואז {discard}."
   restart:
     in_progress: ⏳ הפעלה מחדש של ה-Gateway כבר מתבצעת...
     restarting: ♻ ה-Gateway מופעל מחדש. אם לא תתקבל הודעה תוך 60 שניות, יש להפעיל מחדש מהמסוף עם `hermes gateway restart`.
@@ -367,6 +377,11 @@ gateway:
     more_untracked: "\n... ועוד {count}"
     untracked_label: '**לא במעקב:**'
     truncated_note: "\n... (נקטע — {lines} שורות בסך הכול; אפשר להשתמש ב-/diff --stat לסיכום)"
+  mute:
+    unmuted: 🔊 ההשתקה בוטלה — ההודעות בצ'אט הזה נקראות שוב.
+    usage: 'שימוש: `/mute [duration]` — למשל `/mute`, `/mute 30m`, `/mute 2h`.'
+    muted_timed: 🔇 מושתק למשך {remaining}. הודעות בצ'אט הזה יקבלו התעלמות עד אז — פקודות לוכסן עדיין עובדות, ושליחה חוזרת של `/mute` מבטלת את ההשתקה מוקדם.
+    muted_indefinite: 🔇 מושתק. הודעות בצ'אט הזה יקבלו התעלמות עד שתישלח שוב `/mute` — פקודות לוכסן עדיין עובדות.
   set_home:
     save_failed: 'שמירת ערוץ הבית נכשלה: {error}'
     success: "✅ ערוץ הבית הוגדר ל-**{name}** (מזהה: {chat_id}).\nמשימות Cron והודעות בין פלטפורמות יישלחו לכאן."
@@ -414,6 +429,20 @@ gateway:
       provider_usage_plus_estimate: נתוני שימוש מהספק + הערכה להודעות חדשות
     source_line: 'מקור: {source}; הספירות לפי קטגוריה הן הערכות מקומיות.'
     hint_all: אפשר להשתמש ב-/context all לעלויות לפי מיומנות ולפי ערכת כלים.
+    cache_warm: 'מטמון הנחיות: חם עד {until} (נותרו {remaining}; {ttl}, {confidence}).'
+    cache_expired: 'מטמון הנחיות: פג לפני {ago} ({ttl}, {confidence}); ההודעה הבאה תעבד מחדש את ההנחיה המלאה.'
+    cache_maybe_warm: 'מטמון הנחיות: ייתכן שעדיין חם עד {until} (לכל היותר עוד {remaining}; {ttl}, {confidence}).'
+    cache_unknown_moved: 'מטמון הנחיות: לא ידוע (הנתיב, הסשן או ההקשר השתנו מאז הבקשה האחרונה שנשמרה במטמון).'
+    cache_unknown_route: 'מטמון הנחיות: לא ידוע (הספק הזה לא מפרסם את משך שמירת המטמון).'
+    cache_unknown_runtime: 'מטמון הנחיות: לא ידוע (סביבת הריצה הזו קובעת אפשרויות מטמון משלה, ש-Hermes לא יכול לראות).'
+    cache_unknown_storage: 'מטמון הנחיות: לא ידוע (לא ניתן היה לקרוא את מאגר הסשנים).'
+    cache_warming_off: 'שמירה בחיים: כבויה (החמיצה פעמיים).'
+    cache_tier_pending: 'רמה: 5m עד שמטמון 5 הדקות יפוג לראשונה, ואז 1h.'
+    cache_learned: 'נלמד: {rule}.'
+    cache_confidence:
+      proven: מאומת
+      declared: מוצהר
+      assumed: משוער
   status:
     header: 📊 **סטטוס Hermes Gateway**
     matrix_scope_header: '**היקף Matrix:**'
@@ -440,6 +469,7 @@ gateway:
     stopped: ⚡ נעצר. אפשר להמשיך בסשן הזה.
     no_active: אין משימה פעילה לעצירה.
     force_stopped_pending: ⚡ נעצר בכוח. הסוכן עדיין היה בהפעלה — הסשן שוחרר.
+    processes_stopped: "נעצרו גם תהליכי רקע שהצ'אט הזה הפעיל: {count}."
   title:
     db_unavailable: מסד הנתונים של הסשנים אינו זמין.
     empty_after_clean: ⚠️ הכותרת ריקה אחרי הניקוי. יש להשתמש בתווים מודפסים.
@@ -465,8 +495,6 @@ gateway:
     root_new: "כדי להתחיל צ'אט Hermes מקביל חדש, אפשר לפתוח את הנושא All Messages בראש ממשק הבוט ולשלוח שם הודעה כלשהי. Telegram ייצור עבורה נושא חדש.\n\nכל נושא הוא סשן Hermes עצמאי. יש להשתמש ב-/new בתוך נושא קיים רק כדי להחליף את הסשן הנוכחי של אותו נושא."
     new_header: "סשן Hermes חדש התחיל בנושא הזה.\n\nטיפ: לעבודה במקביל, אפשר לפתוח את All Messages ולשלוח שם הודעה כדי ליצור נושא נפרד במקום להשתמש כאן ב-/new. /new מחליף את הסשן שמקושר לנושא הנוכחי."
     help: "/topic — הפעלת מצב ריבוי סשנים בהודעות פרטיות (בוט אחד, הרבה צ'אטים במקביל)\n\nשימוש:\n  /topic             הפעלת מצב נושאים, או הצגת הסטטוס אם הוא כבר פעיל\n  /topic help        הצגת ההודעה הזו\n  /topic off         השבתת מצב נושאים וניקוי קישורי הנושאים\n  /topic <id>        בתוך נושא: שחזור סשן קודם לפי מזהה\n\nאיך זה עובד:\n1. מריצים /topic פעם אחת בצ'אט הפרטי הזה — Hermes בודק שהגדרות\n   Threads Settings ב-BotFather מופעלות ומפעיל מצב ריבוי סשנים.\n2. מקישים על All Messages בראש הבוט ושולחים הודעה כלשהי.\n   Telegram יוצר נושא חדש להודעה הזו; כל נושא הוא\n   סשן Hermes עצמאי (היסטוריה חדשה, הקשר חדש).\n3. הצ'אט הפרטי הראשי הופך ללובי מערכת — שם שולחים /topic, /status,\n   /help, /usage. הנחיות רגילות נשלחות בתוך נושא.\n4. /new בתוך נושא מאפס רק את הסשן של אותו נושא.\n5. /topic <id> בתוך נושא משחזר אליו סשן ישן."
-    system_topic_name: מערכת
-    system_topic_intro: נושא מערכת לפקודות ולסטטוס של Hermes.
     no_chat_id: לא ניתן לקבוע את מזהה הצ'אט.
     mode_not_enabled: מצב נושאים מרובי סשנים אינו מופעל כרגע בצ'אט הזה.
     disable_failed: 'השבתת מצב הנושאים נכשלה: {error}'
@@ -493,6 +521,7 @@ gateway:
     not_git_repo: ✗ זה אינו מאגר git — לא ניתן לעדכן.
     hermes_cmd_not_found: ✗ לא ניתן לאתר את הפקודה `hermes`. Hermes פועל, אבל פקודת העדכון לא מצאה את קובץ ההפעלה ב-PATH או דרך מפרש ה-Python הנוכחי. אפשר לנסות להריץ `hermes update` ידנית בטרמינל.
     start_failed: '✗ הפעלת העדכון נכשלה: {error}'
+    already_running: ⏳ כבר רץ עדכון; רק מי שהפעיל אותו יכול להשיב לשאלות שלו. יש להמתין שיסתיים ואז לנסות שוב /update.
     starting: ☤ עדכון Hermes מתחיל… ההתקדמות תוזרם לכאן.
     reply_failed: '✗ שליחת התגובה לתהליך העדכון נכשלה: {error}'
     reply_sent: ✓ `{label}` נשלח לתהליך העדכון.
@@ -519,6 +548,9 @@ gateway:
     label_cost_included: 'עלות: כלולה'
     label_context: 'הקשר: {used} / {total} ({pct}%)'
     label_compressions: 'דחיסות: {count}'
+    label_prompt_cache: 'מטמון הנחיות: {state}'
+    cache_live: חם, נותרו {remaining} (עד {until})
+    cache_cold: קר (ההודעה הבאה תעבד מחדש את ההנחיה המלאה)
     breakdown_header: 🧩 **פירוט ההקשר** _(משוער)_
     breakdown_cat_system_prompt: הנחיית מערכת
     breakdown_cat_tool_definitions: הגדרות כלים
@@ -545,6 +577,7 @@ gateway:
     mode_log: "⚙️ התקדמות כלים: **LOG** — שקט בצ'אט; קריאות לכלים נכתבות ל-~/.hermes/logs/tool_calls.log."
     saved_suffix: _(נשמר עבור **{platform}** — ייכנס לתוקף בהודעה הבאה)_
     save_failed: '_(לא ניתן לשמור בהגדרות: {error})_'
+    usage: 'שימוש: `/verbose` עובר בין מצבי הצגת התקדמות הכלים; `/verbose {modes}` קובע מצב.'
   voice:
     enabled_voice_only: "מצב קול הופעל.\nאשיב בקול כשיישלחו הודעות קוליות.\nכדי לקבל תשובות קוליות לכל ההודעות, יש להשתמש ב-/voice tts."
     disabled_text: מצב קול הושבת. תשובות בטקסט בלבד.
@@ -574,7 +607,10 @@ gateway:
   yolo:
     disabled: ⚠️ מצב YOLO **כבוי** בסשן הזה — פקודות מסוכנות ידרשו אישור.
     enabled: ⚡ מצב YOLO **פעיל** בסשן הזה — כל הפקודות מאושרות אוטומטית. יש להשתמש בזהירות.
+    admin_only: רק מנהלי השער יכולים להפעיל מצב YOLO.
+    shared_refused: אי אפשר להפעיל מצב YOLO בצ'אט או בשרשור משותף — חברים אחרים יירשו אותו. יש להשתמש בהודעה פרטית.
   shared:
+    fallback_model_suffix: ' — גיבוי עבור `{primary}`'
     session_db_unavailable: מסד הנתונים של הסשנים אינו זמין.
     session_db_unavailable_prefix: מסד הנתונים של הסשנים אינו זמין
     session_not_found: הסשן לא נמצא במסד הנתונים.
@@ -597,12 +633,17 @@ gateway:
     action_always: אישור תמיד
     action_deny: דחייה
     deadline: אם לא תתקבל תשובה תוך {window}, הפקודה לא תרוץ.
+    not_requester: רק ל-{requester} יש הרשאה להשיב לבקשת האישור הזו.
+    not_requester_admins_only: רק מנהל או מאשר שמופיע ברשימה יכולים להשיב לבקשת האישור הזו.
     text_choice_once: יש להשיב `{prefix}approve` כדי להריץ פעם אחת
     text_choice_session: '`{prefix}approve session` כדי לאשר את התבנית הזו לשארית הסשן'
     text_choice_always: '`{prefix}approve always` כדי לאשר לצמיתות'
     text_choice_deny: '`{prefix}deny` כדי לבטל'
     text_choice_joiner: ', '
     text_choice_last: ", או {choice}.\n"
+    truncated_full_above: 'התצוגה המקדימה קוצרה: הפקודה המלאה ({total} תווים) נמצאת בהודעה שלמעלה.'
+    truncated_deny_only: התצוגה המקדימה קוצרה ({total} תווים) ולא ניתן היה להציג כאן את הפקודה המלאה, ולכן מוצעת רק דחייה. אפשר לעיין בה ב-CLI או באפליקציית הדסקטופ.
+    text_prompt_deny_only: בקשת האישור המלאה ארוכה מדי לפלטפורמה הזו, ולכן מוצעת רק דחייה. אפשר לעיין בה ב-CLI או באפליקציית הדסקטופ.
   notify:
     media_kind:
       audio: שמע
@@ -613,8 +654,6 @@ gateway:
     media_delivery_failed_with_name: ⚠️ לא ניתן לשלוח את הקובץ המצורף ({kind}, {file_name}).
     delivery_failed_retry: ⚠️ שליחת ההודעה נכשלה אחרי כמה ניסיונות. יש לנסות שוב — הבקשה עובדה, אבל לא ניתן היה לשלוח את התגובה.
     plain_fallback_prefix: "(עיצוב התגובה נכשל, טקסט פשוט:)\n\n{content}"
-    turn_error_no_details: אין פרטים זמינים
-    turn_error_detailed: "סליחה, אירעה שגיאה ({error_type}).\n{error_detail}\nאפשר לנסות שוב או להשתמש ב-/reset כדי להתחיל סשן חדש."
     turn_error: סליחה, אירעה שגיאה.
     context_injection_refused: הזרקת ההקשר נדחתה.
     no_home_channel: "📬 לא הוגדר ערוץ בית עבור {platform}. ערוץ הבית הוא המקום שאליו Hermes שולח תוצאות של משימות Cron והודעות בין פלטפורמות.\n\nאפשר להקליד {sethome_cmd} כדי להפוך את הצ'אט הזה לערוץ הבית, או להתעלם כדי לדלג."
@@ -668,6 +707,9 @@ gateway:
     history_unavailable: ⚠️ ההיסטוריה של הסשן אינה זמינה זמנית, ולכן ההודעה לא עובדה. יש לבקש מהמפעיל לבדוק את state.db, ולשלוח שוב כשהוא תקין. יש להשתמש ב-/reset רק אם באמת רוצים להתחיל שיחה חדשה.
     no_credentials: ⚠️ לא הצלחתי להתחבר לשירות מודל ה-AI, ולכן ההודעה לא עובדה. אפשר להשתמש ב-/login כדי להתחבר מחדש, או ב-/model כדי לבחור מודל אחר. אם זה ממשיך להיכשל, כדאי להריץ `hermes doctor` על המארח.
     cron_session_read_only: ⚠️ הצ'אט הזה שייך למשימה מתוזמנת ומריץ רק אותה, ולכן ההודעה לא הורצה. כדי לשלוח אותה, יש לפתוח צ'אט חדש.
+    workspace_unavailable: ⚠️ תיקיית העבודה של הצ'אט הזה כבר לא קיימת ({path}), ולכן ההודעה לא הורצה. אפשר ליצור מחדש את התיקייה, או להעביר את הצ'אט לתיקייה אחרת (`/worktree new` ב-CLI, Move to project באפליקציית הדסקטופ), ואז לשלוח את ההודעה שוב.
+    workspace_recreated: ⚠️ ה-worktree של הצ'אט הזה נעלם, ולכן Hermes יצר חדש ב-{path}. שינויים שלא בוצע להם commit ב-worktree הישן לא נמצאים בו.
+    launch_credentials_unavailable: ⚠️ הצ'אט הזה כבר לא יכול להשתמש במפתח ה-API שאיתו הוא התחיל{detail}, ולכן שום דבר לא יכול לרוץ בו. צ'אט פתוח אף פעם לא עובר למפתח אחר מעצמו, ולכן גם /retry ייכשל באותה צורה. אפשר להשתמש ב-/new כדי להתחיל צ'אט חדש עם המפתח הנוכחי.
   skills:
     disabled: "המיומנות **{name}** מותקנת אבל מושבתת.\nאפשר להפעיל אותה עם: `hermes skills config`"
     not_installed: "המיומנות **{name}** זמינה אבל לא מותקנת.\nאפשר להתקין אותה עם: `hermes skills install {install_name}`"
@@ -707,6 +749,8 @@ gateway:
     reject_loop: הסוכן פועל — אפשר להשתמש ב-/loop status / pause / stop באמצע ריצה, או ב-/stop לפני הגדרת לולאה חדשה.
     draining_maintenance: ⏳ הסוכן מתרוקן לקראת פעולת תחזוקה ואינו מקבל תורות חדשים כרגע. הוא יחזור בעוד רגע — יש לשלוח שוב בקרוב.
     another_turn_running: ⏳ תור אחר עדיין רץ בסשן הזה. כדי להגן על התמליל, ההודעה לא עובדה. יש להמתין לסיום התור הפעיל ואז לשלוח אותה שוב.
+    setup_timeout: ⏳ הכנת התור נתקעה בלי פעילות של הסוכן ובוטלה. יש לשלוח את ההודעה שוב.
+    setup_waiting: ⏳ התור הזה עדיין מתחיל ({minutes} דק', עדיין בלי פעילות של הסוכן). ההודעה ממתינה בתור. אפשר להשתמש ב-/stop כדי לבטל אותה ואת כל מה שממתין בתור.
     behavior_queue_short: ממתין לתור הבא
     behavior_queue_long: הודעות ימתינו לתור הבא כש-Hermes עסוק.
     behavior_steer_short: מוכנס לריצה הנוכחית (אחרי קריאת הכלי הבאה)
@@ -765,6 +809,7 @@ gateway:
     ack_generate: יצירת AGENTS.md מסריקת הפרויקט…
   moa:
     prepare_failed: הכנת תור ה-MoA נכשלה.
+    managed_session: '/moa לא זמין בסשן הזה: סשנים במצב בטוח, ללא הגדרות, kanban ו-managed-worker מריצים כל תור על המודל שלהם. יש לשלוח את ההנחיה בלי /moa.'
   quick_command:
     no_output: הפקודה לא החזירה פלט.
     timed_out: הזמן לפקודה המהירה תם (30 שניות).
@@ -772,7 +817,7 @@ gateway:
     no_command: לפקודה המהירה '/{command}' לא הוגדרה פקודה.
     unsupported_type: "לפקודה המהירה '/{command}' יש סוג לא נתמך (נתמכים: 'exec', 'alias')."
     no_target: לפקודה המהירה '/{command}' לא הוגדר יעד.
-  unknown_command: פקודה לא מוכרת `/{command}`. אפשר להקליד /commands כדי לראות מה זמין, או לשלוח שוב בלי הלוכסן בהתחלה כדי לשלוח כהודעה רגילה.
+  unknown_command: פקודה לא מוכרת `/{command}`. אפשר להקליד /help כדי לראות מה זמין, או לשלוח שוב בלי הלוכסן בהתחלה כדי לשלוח כהודעה רגילה.
   session:
     auto_reset_notice: "◐ הסשן אופס אחרי שנעצר. היסטוריית השיחה נוקתה.\nאפשר להשתמש ב-/resume כדי לעיין בסשן קודם ולשחזר אותו.\n"
     auto_reset_context_exhausted: "\n\n🔄 הסשן אופס אוטומטית — השיחה חרגה מגודל ההקשר המרבי ולא ניתן היה לדחוס אותה יותר. ההודעה הבאה תתחיל סשן חדש."
@@ -820,6 +865,8 @@ gateway:
     db_fts_corrupt: '⚠️ מסד הנתונים של הסשנים דיווח על שגיאת השחתה שמוגבלת לאינדקס החיפוש (FTS5); טבלאות ההודעות לא נפגעו. ייתכן שהודעות לא יישמרו עד לתיקון: יש להריץ `hermes {profile_arg}doctor --fix` ואז להפעיל מחדש את ה-Gateway. אין להריץ כלי שחזור או לשחזר גיבוי אלא אם `hermes {profile_arg}doctor` מאשר שיש נזק.'
     db_then_restart: '{action} אחר כך `hermes {profile_arg}gateway restart`.'
     db_unavailable: '⚠️ מסד הנתונים של הסשנים אינו זמין — ייתכן שהודעות לא יישמרו ו-/resume יהיה ריק. סיבה: {cause}. {action}'
+  nous_grant:
+    expiring: ⚠️ ההתחברות של השער הזה ל-Nous Portal פגה {when} (בעוד כ-{days} ימים). אחרי זה, מודלים של Nous וכלים של Tool Gateway יפסיקו לעבוד כאן. כדי לחדש, אפשר לשלוח לי /login בהודעה פרטית, או להריץ `hermes auth add nous --type oauth` על המארח.
   cron_store:
     unwritable: '⚠️ אין אפשרות לכתוב למאגר ה-Cron {store} ({error}) מאז {since}. משימות מתוזמנות מדולגות עד שהכתיבה תתאפשר שוב. תיקון: {fix}.'
     recovered: '✅ מאגר ה-Cron {store} שוב ניתן לכתיבה; ריצות שדולגו: {skipped}, מתבצעת השלמה פעם אחת לכל משימה.'
@@ -831,19 +878,19 @@ gateway:
     tier_admin: "דרג: **מנהל**\nפקודות סלאש: כולן זמינות"
     tier_user: "דרג: משתמש\nפקודות סלאש זמינות: {commands}"
   platform:
-    usage: "שימוש: /platform <list|pause|resume> [name]\n  /platform list — הצגת מצב הפלטפורמות\n  /platform pause <name> — הפסקת הניסיונות החוזרים לפלטפורמה שנכשלת\n  /platform resume <name> — החזרת פלטפורמה מושהית לתור"
+    usage: "שימוש: /platforms <list|pause|resume> [name]\n  /platforms list — הצגת מצב הפלטפורמות\n  /platforms pause <name> — הפסקת הניסיונות החוזרים לפלטפורמה שנכשלת\n  /platforms resume <name> — החזרת פלטפורמה מושהית לתור"
     header: '**פלטפורמות ה-Gateway**'
     connected: 'מחוברות: {platforms}'
     reason_default: מושהה
-    reason_manual: הושהתה באמצעות /platform pause
-    item_paused: '  · {name} — מושהה ({reason}). אפשר לחדש עם `/platform resume {name}`.'
+    reason_manual: הושהתה באמצעות /platforms pause
+    item_paused: '  · {name} — מושהה ({reason}). אפשר לחדש עם `/platforms resume {name}`.'
     item_retrying: '  · {name} — ניסיון חוזר (ניסיון {attempts})'
     none_failed: 'נכשלו/מושהות: (אין)'
-    usage_action: 'שימוש: /platform {action} <name>'
+    usage_action: 'שימוש: /platforms {action} <name>'
     unknown: 'פלטפורמה לא מוכרת: {name}'
     not_queued_pause: '{name} אינה בתור הניסיונות החוזרים (היא מחוברת או לא מופעלת).'
     already_paused: '{name} כבר מושהה.'
-    paused: ✓ {name} הושהתה. אפשר לחדש עם `/platform resume {name}`, או לאפס עם `hermes gateway restart`.
+    paused: ✓ {name} הושהתה. אפשר לחדש עם `/platforms resume {name}`, או לאפס עם `hermes gateway restart`.
     not_queued_resume: '{name} אינה בתור הניסיונות החוזרים — אין מה לחדש.'
     already_retrying: '{name} כבר מנסה שוב — אין צורך בחידוש.'
     resumed: ✓ {name} חודשה — ניסיון חוזר בבדיקה הבאה של המשגיח.
@@ -862,18 +909,6 @@ gateway:
     unknown_subcommand: 'תת-פקודה לא מוכרת של /memory. אפשרויות: pending, approve <id>, reject <id>, approval <on|off>.'
   approvals:
     admin_only: רק מנהלי Gateway יכולים לשנות את מצב האישור הקבוע.
-  heartbeat:
-    unavailable: פעימות לב אינן זמינות (אין סשן).
-    paused: '⏸ פעימת הלב הושהתה: {prompt}'
-    none_set: לא הוגדרה פעימת לב.
-    no_resume: אין פעימת לב לחידוש.
-    resumed: '▶ פעימת הלב חודשה (כל {interval}): {prompt}'
-    cleared: ✓ פעימת הלב נוקתה.
-    usage: "שימוש: /heartbeat every <interval> <prompt>  (למשל /heartbeat every 10m Check CI)\nוגם: /heartbeat status | pause | resume | clear"
-    interval_too_small: המרווח קטן מדי — המינימום הוא {min_seconds} שניות.
-    prompt_required: 'שימוש: /heartbeat every <interval> <prompt> — חובה לציין הנחיה.'
-    invalid_prefix: פעימת לב לא תקינה
-    set: "♥ פעימת הלב הוגדרה (כל {interval}): {prompt}\nמופעלת כתור רגיל בכל פעם שהסשן במנוחה והמרווח חלף. פעילה כל עוד ה-Gateway רץ — לתזמונים קבועים יש להשתמש ב-`hermes cron`."
   refine:
     unavailable: Refine אינו זמין (אין סשן).
     nothing_yet: אין עדיין מה לשפר — יש לשלוח הודעה קודם.
@@ -887,8 +922,8 @@ gateway:
     start_failed: 'הפעלת /review נכשלה: {error}'
   subgoal:
     no_goal: אין יעד פעיל. אפשר להגדיר יעד עם /goal <text>.
-    usage_remove: 'שימוש: /subgoal remove <n>'
-    remove_not_int: '/subgoal remove: <n> חייב להיות מספר שלם (אינדקס שמתחיל מ-1).'
+    usage_remove: 'שימוש: /goal remove <n>'
+    remove_not_int: '/goal remove: <n> חייב להיות מספר שלם (אינדקס שמתחיל מ-1).'
     removed: '✓ הוסר תת-יעד {index}: {text}'
     cleared_one: ✓ נוקה {count} תת-יעד.
     cleared_other: ✓ נוקו {count} תתי-יעדים.
@@ -905,7 +940,12 @@ gateway:
     complete: הייצוא הושלם.
     failed: 'שגיאה בייצוא הסשן: {error}'
   sessions:
-    usage_search: 'שימוש: `/sessions search <query>`'
+    usage_search: 'שימוש: `/resume search <query>`'
+    listing_empty: "לא נמצאו סשנים.\nאפשר להשתמש ב-`/title My Session` כדי לתת שם לצ'אט הזה, או ב-`/resume full` כדי לכלול סשנים ללא שם."
+    listing_current: (נוכחי)
+    listing_footer_pick: 'המשך: `{command} 1` (מספר מהרשימה למעלה), `/resume <title>` או `/resume <session id>`.'
+    listing_footer_ids: 'המשך: `/resume <title>` או `/resume <session id>`.'
+    listing_footer_more: 'עוד: `/resume all`, `/resume full`, `/resume search <query>`.'
     all_requires_admin: "_הערה: `all` (רשימה מכל הצ'אטים) דורש מנהל מוגדר; מוצגים רק הסשנים של הצ'אט הזה._"
     title_matching: סשנים התואמים ל-„{query}”
     title_all: סשנים
@@ -913,6 +953,10 @@ gateway:
   codex_runtime:
     config_load_failed: '❌ לא ניתן לטעון את ההגדרות: {error}'
   topup:
+    billing_usage: 'שימוש: /billing [topup|upgrade]'
+    upgrade_link: 'שינוי התוכנית בפורטל: {url}'
+    billing_unreachable: לא ניתן היה להגיע לשירות החיוב — כדאי לבדוק את החיבור ולנסות שוב.
+    team_account: החשבון הזה שייך ל-{org}. צוותים חולקים יתרה אחת · אפשר להוסיף כסף עם /billing topup.
     header: 💳 **יתרת Nous**
     portal_link: 'ניהול חיובים בפורטל: {url}'
     hint: הטענה וניהול חיובים מתבצעים בדפדפן — היתרה תתעדכן כאן לאחר מכן.
@@ -933,10 +977,18 @@ platform:
     approved: ✅ אושר.
     denied: ❌ נדחה.
     approval_expired: ⌛ תוקף האישור פג — הפקודה לא הורצה (הזמן כבר עבר או שהיא טופלה במקום אחר).
-  yuanbao:
-    slow_response_notice: המשימה הזו קצת מורכבת — עדיין עובדים עליה, רק רגע...
-    owner_command_denied: ⚠️ הפקודה {command} זמינה רק ליוצר במצב צ'אט פרטי
   shared:
+    vault_code:
+      title: 🔐 קוד אימות עבור {site}
+      body: '{site} מבקש קוד חד-פעמי (הודעת טקסט או אימייל). יש ללחוץ על הכפתור ולהקליד אותו בטופס שנפתח: הוא נכנס ישירות לדף ולעולם לא מתפרסם כאן.'
+      button: הזנת קוד
+      modal_title: קוד עבור {site}
+      input_label: קוד חד-פעמי
+      submitted: הקוד נשלח; מזינים אותו בדף.
+      ended: בקשת הקוד הזו הסתיימה; שום דבר לא הוזן.
+      not_author: רק מי שהתחיל את הבקשה הזו יכול להזין את הקוד.
+      submitted_footer: ✓ הקוד נשלח
+    response_as_file: '📎 תשובה ארוכה: הטקסט המלא מצורף.'
     truncated_suffix: "\n...(קוצר)"
     unknown: לא ידוע
     approval_expired: ⌛ תוקף בקשת האישור פג — הפקודה לא הורצה (הזמן כבר עבר או שהבקשה טופלה במקום אחר).
@@ -949,8 +1001,6 @@ platform:
       video_failed: ⚠️ לא ניתן היה למסור את הווידאו המצורף.
       file_failed: ⚠️ לא ניתן היה למסור את הקובץ המצורף ({name}).
       attachment_failed: ⚠️ לא ניתן היה למסור את הקובץ המצורף.
-  weixin:
-    voice_as_attachment: '[הודעה קולית כקובץ מצורף]'
   signal:
     batch_pacing_notice: (עוד תמונות בדרך — המתנה של כ-{wait} בגלל מגבלת הקצב של Signal, קבוצה {batch}/{total}.)
     wait_seconds: "{count} שנ'"
@@ -966,6 +1016,8 @@ platform:
       confirm_title: אישור
       already_resolved: בקשת האישור הזו כבר טופלה~
       expired: ⌛ תוקף בקשת האישור פג — הפקודה לא הורצה (הזמן כבר עבר או שהבקשה טופלה במקום אחר)
+      no_longer_pending: ⌛ בקשת האישור הזו כבר לא ממתינה (הזמן הקצוב פג או שנענתה במקום אחר)
+      click_failed: ⚠️ לא ניתן היה לרשום את הבחירה. אפשר ללחוץ שוב, או להשיב עם /approve או /deny.
       by_user: '{label} על ידי {user}'
       resolved_once: אושר פעם אחת
       resolved_session: אושר לסשן
@@ -1069,6 +1121,8 @@ platform:
         description: הצגת הפקודות הזמינות
       insights:
         arg_days: 'מספר הימים לניתוח (ברירת מחדל: 7)'
+      reload:
+        arg_target: מה לטעון מחדש
       reload_skills:
         description: סריקה מחדש של ~/.hermes/skills/ לאיתור מיומנויות חדשות או שהוסרו
       voice:
@@ -1123,8 +1177,6 @@ platform:
         unknown: 'מיומנות לא ידועה: `{name}`. אפשר להתחיל להקליד כדי לקבל הצעות להשלמה.'
       auto_args_description: 'ארגומנטים: {args_hint}'
       auto_description_fallback: הרצת /{name}
-    limits:
-      response_truncated: ⚠️ **התשובה קוצרה** — התשובה חרגה ממגבלת המסירה ({max_messages} הודעות). {dropped_chars} תווים לא נמסרו; התשובה המלאה נמצאת ביומני הסשן.
     forum:
       default_title: פוסט חדש
     voice:
@@ -1145,6 +1197,9 @@ platform:
       upload_too_large: ⚠️ לא ניתן לצרף את `{filename}` — {size_mb} MB חורג ממגבלת ההעלאה של Discord בערוץ הזה ({limit_mb} MB). אפשר לדחוס את הקובץ או לשתף קישור במקום.
       image_skipped_too_large: ⚠️ הקובץ `{filename}` דולג — {size_mb} MB חורג ממגבלת ההעלאה של Discord ({limit_mb} MB).
   telegram:
+    vault_code:
+      body: יש להשיב להודעה הזו עם הקוד. Hermes מוחק את התשובה מיד ומזין את הקוד בדף; המודל אף פעם לא רואה אותו.
+      delete_failed: לא ניתן היה למחוק כאן את התשובה. יש למחוק אותה ידנית.
     approval:
       action_once: ✅ אישור חד-פעמי
       action_session: ✅ סשן
@@ -1202,6 +1257,11 @@ platform:
       affirm: ✓ כן
       negate: ✗ לא
       other: ✏️ אחר (הקלדת תשובה)
+      multi_hint: אפשר לבחור אפשרות אחת או יותר, ואז להקיש על שליחה.
+      send: ✅ שליחה
+      selected_count: 'נבחרו: {count}'
+      select_one: יש לבחור קודם לפחות אפשרות אחת.
+      toggle_failed: לא ניתן היה לעדכן את הבחירה — אפשר להקיש שוב.
       expired_toast: ⚠️ תוקף הבקשה פג — יש להריץ /retry.
       expired_body: ⚠️ תוקף השאלה פג או שהסשן אופס — יש להריץ /retry.
       type_answer: ✏️ אפשר להקליד את התשובה בצ'אט.
@@ -1322,28 +1382,6 @@ platform:
     reaction:
       unauthorized: רק משתמש Matrix מורשה יכול להשתמש בפקדים האלה.
       not_requester: רק המשתמש שביקש את הפעולה הזו יכול להשתמש בפקדים האלה.
-  feishu:
-    approval:
-      action_session: סשן
-      action_always: תמיד
-      resolved_once: אושר פעם אחת
-      resolved_session: אושר לסשן
-      resolved_always: אושר לצמיתות
-      resolved_deny: נדחה
-      resolved_fallback: טופל
-      resolved_by_user: '{icon} **{label}** על ידי {user}'
-    update_prompt:
-      title: ☤ העדכון צריך תשובה
-      default_hint: "\n\nברירת מחדל: `{default}`"
-      answer_yes: ✓ כן
-      answer_no: ✗ לא
-      word_yes: כן
-      word_no: לא
-      answered_title: '{icon} שאלת העדכון נענתה: {answer}'
-      answered_by: נענה על ידי **{user}**
-    media:
-      gif_downgraded: '[ה-GIF נשלח כקובץ]'
-      gif_downgraded_caption: "[ה-GIF נשלח כקובץ]\n{caption}"
   google_chat:
     clarify:
       other_button: אחר / הקלדת תשובה
@@ -1400,20 +1438,8 @@ platform:
       expired: תוקף הבקשה פג — יש לשלוח את ההודעה שוב.
     standalone:
       attachments_not_deliverable: '[נוצרו קבצים מצורפים: {count}; אי אפשר למסור אותם מ-Cron]'
-  wecom:
-    media:
-      kind_image: תמונה
-      kind_video: וידאו
-      kind_voice: הודעה קולית
-      file_too_large: גודל הקובץ ({size_mb}MB) חורג ממגבלת ה-20MB של WeCom ולא ניתן לשלוח אותו. אפשר לדחוס את הקובץ או להקטין אותו.
-      voice_format_downgraded: פורמט הקול {content_type} אינו נתמך (WeCom מקבל רק AMR); נשלח כקובץ במקום.
-      size_downgraded: '{label}: הגודל ({size_mb}MB) חורג מהמגבלה של {cap}; נשלח כקובץ במקום.'
   email:
     image_line: 'תמונה: {url}'
-  dingtalk:
-    emotion:
-      thinking: 🤔חושב
-      done: 🥳סיום
   irc:
     quit_message: Hermes Agent נסגר
     standalone_quit: נמסר
@@ -1424,6 +1450,13 @@ platform:
     prompt_other: ✏️ אחר (הקלדת תשובה)
     prompt_expired: ⌛ השאלה הזו כבר לא ממתינה לתשובה. אפשר לשלוח את התשובה כהודעה רגילה.
 slash:
+  folded:
+    goal-add: הוספה או ניהול של קריטריונים נוספים ליעד הפעיל
+    model-runtime: הפעלה או כיבוי של סביבת הריצה codex app-server עבור מודלים של OpenAI/Codex
+    status-egress: הצגת מצב ה-egress proxy של Docker
+    help-pages: עיון בכל הפקודות והמיומנויות (בעמודים)
+  rewind:
+    description: חזרה להנחיה קודמת כדי לערוך ולשלוח אותה שוב, או הסתעפות משם (Esc Esc)
   approve:
     description: אישור פקודה מסוכנת שממתינה
   bg:
@@ -1488,14 +1521,8 @@ slash:
     description: דחיסת הקשר השיחה (הוספת 'here [N]' שומרת את N התורות האחרונים; --preview מראה מה יקרה)
   rollback:
     description: רשימה או שחזור של נקודות שמירה במערכת הקבצים (השחזור שומר עריכות ידניות; --all עוקף)
-  snapshot:
-    description: יצירה או שחזור של תמונות מצב של ההגדרות והמצב של Hermes
-  export:
-    description: ייצוא פרופיל (הגדרות, מיומנויות, ערכת נושא) לארכיון שאפשר לשתף
-  import:
-    description: ייבוא ארכיון פרופיל משותף כפרופיל חדש
   stop:
-    description: עצירת כל תהליכי הרקע הרצים
+    description: עצירת התור הרץ ועצירת סוכני המשנה ותהליכי הרקע של הסשן הזה
   discard:
     description: השלכת תור שאבד כש-Hermes הופעל מחדש, כדי שתור ההודעות של הצ'אט ירוץ שוב
   pause:
@@ -1514,8 +1541,6 @@ slash:
     description: הזרקת הודעה אחרי קריאת הכלי הבאה בלי להפריע
   goal:
     description: הגדרת מטרה קבועה ש-Hermes עובד עליה לאורך תורות עד שתושג
-  heartbeat:
-    description: הגדרת הנחיה חוזרת שנכנסת לסשן הזה כשהוא במנוחה
   refine:
     description: סקירת השיחה הזו עכשיו ושמירת לקחים בזיכרון/במיומנויות
   review:
@@ -1526,12 +1551,8 @@ slash:
     description: כתיבת תוכנית יישום ב-markdown אל .hermes/plans/ בלי להריץ דבר
   moa:
     description: הרצת הנחיה אחת דרך תצורת Mixture of Agents המוגדרת כברירת מחדל, ואז חזרה למודל שלך
-  subgoal:
-    description: הוספה או ניהול של קריטריונים נוספים למטרה הפעילה
   status:
     description: הצגת מידע על הסשן, המודל, הטוקנים וההקשר
-  egress:
-    description: הצגת מצב ה-proxy היוצא של Docker
   context:
     description: 'תצוגה מפורטת של חלון ההקשר: מד שימוש, פירוט לפי קטגוריות, נתוני דחיסה וקצב עיבוד'
   whoami:
@@ -1544,22 +1565,16 @@ slash:
     description: הצגת ההגדרות הנוכחיות
   model:
     description: החלפת מודל (לסשן בלבד; --global לשמירה קבועה)
-  codex-runtime:
-    description: הפעלה או כיבוי של סביבת הריצה codex app-server למודלים של OpenAI/Codex
   personality:
     description: הגדרת אישיות מוכנה מראש
   statusbar:
     description: הצגה או הסתרה של שורת המצב (הקשר/מודל)
-  battery:
-    description: הצגה או הסתרה של מחוון סוללה צבעוני בשורת המצב
   timestamps:
     description: הצגה או הסתרה של חותמות זמן [HH:MM] בהודעות וב-/history
   diff:
     description: הצגת שינויי git בתיקיית העבודה
   verbose:
     description: 'מעבר בין מצבי תצוגת התקדמות הכלים: off -> new -> all -> verbose'
-  focus:
-    description: מצב מיקוד — הצגת ההנחיה שלך והתגובה הסופית בלבד
   footer:
     description: הצגה או הסתרה של שורה תחתונה עם נתוני ריצה של ה-Gateway בתשובות סופיות
   yolo:
@@ -1572,8 +1587,6 @@ slash:
     description: מצב מהיר — OpenAI Priority Processing / Anthropic Fast Mode (normal/fast/auto/cold/ultrafast)
   skin:
     description: הצגה או החלפה של ערכת התצוגה
-  indicator:
-    description: בחירת סגנון מחוון העבודה ב-TUI
   voice:
     description: הפעלה או כיבוי של מצב קולי
   wake:
@@ -1592,8 +1605,6 @@ slash:
     description: רשימת חבילות מיומנויות (/<name> משמש כקיצור לכמה מיומנויות)
   pet:
     description: הצגה, הסתרה או אימוץ של קמע petdex (/pet, /pet list, /pet <slug>)
-  hatch:
-    description: יצירת חיית petdex חדשה מתיאור
   learn:
     description: למידת מיומנות לשימוש חוזר מכל מה שמתארים (תיקיות, כתובות URL, הצ'אט הזה, פתקים)
   init:
@@ -1609,17 +1620,11 @@ slash:
   kanban:
     description: לוח שיתוף פעולה בין פרופילים (משימות, קישורים, תגובות)
   reload:
-    description: טעינה מחדש של משתני .env לסשן הפעיל
-  reload-mcp:
-    description: טעינה מחדש של שרתי MCP מההגדרות
-  reload-skills:
-    description: סריקה מחדש של ~/.hermes/skills/ לאיתור מיומנויות שהותקנו או הוסרו
+    description: טעינה מחדש של .env, שרתי MCP (mcp) או מיומנויות (skills)
   browser:
-    description: חיבור כלי הדפדפן לדפדפן ממשפחת Chromium שרץ כעת דרך CDP, או מעבר למצב Browser Use
+    description: חיבור כלי הדפדפן לדפדפן ממשפחת Chromium שרץ כעת דרך CDP
   plugins:
     description: רשימת התוספים המותקנים והמצב שלהם
-  commands:
-    description: עיון בכל הפקודות והמיומנויות (בעמודים)
   help:
     description: הצגת הפקודות הזמינות (/help skills מציג פקודות מיומנויות, /help <text> מסנן)
   palette:
@@ -1628,16 +1633,14 @@ slash:
     description: הפעלה מחדש מסודרת של ה-Gateway אחרי סיום הריצות הפעילות
   usage:
     description: הצגת שימוש בטוקנים ומגבלות קצב; `reset` מממש איפוס מגבלה שמור של Codex
-  subscription:
-    description: צפייה בתוכנית Nous שלך ושינויה בדפדפן
   login:
     description: התחברות עם חשבון Nous (המחברים שלך נשמרים)
-  topup:
-    description: הצגת היתרה ב-Nous וניהול החיוב בפורטל
+  backup:
+    description: תמונות מצב וארכיוני פרופיל לשיתוף (snapshot, export, import)
+  billing:
+    description: היתרה והתוכנית ב-Nous; `topup` מוסיף קרדיטים, `upgrade` משנה את התוכנית
   platforms:
-    description: הצגת מצב ה-Gateway ופלטפורמות ההודעות
-  platform:
-    description: השהיה, חידוש או הצגה של פלטפורמת Gateway שנכשלת
+    description: הצגת מצב פלטפורמות ההודעות; השהיה או חידוש של חיבורים חוזרים לפלטפורמה שנכשלת
   copy:
     description: העתקת התגובה האחרונה של העוזר ללוח
   paste:
@@ -1647,10 +1650,24 @@ slash:
   version:
     description: הצגת הגרסה של Hermes Agent
   debug:
-    description: העלאת דוח ניפוי באגים (מידע מערכת + לוגים) וקבלת קישורים לשיתוף
+    description: 'דוח ניפוי באגים (גרסאות, מפתחות הגדרה, ספירת שגיאות; בלי טקסט מהיומנים): מציג את הודעת הפרטיות; /debug upload משתף קישורים'
   quit:
     description: יציאה מה-CLI (--delete מוחק גם את היסטוריית הסשן)
 cli:
+  backtrack:
+    title: ↺ תמליל — בחירת הנחיה לעריכה
+    keys_hint: עיון בתמליל · ↑↓/jk גלילה · ←→/hl הנחיות · ↵ עריכה · f הסתעפות · esc חזרה
+    prime_hint: esc שוב כדי לערוך את ההודעה הקודמת
+    no_previous: אין הודעה קודמת לעריכה.
+    editing_hint: ↺ עריכת הנחיה {number} — Enter חוזר לכאן ושולח · Esc Esc ביטול
+    edit_cancelled: ↺ החזרה לאחור בוטלה; דבר לא הוסר.
+    rewound: '↺ חזרה להנחיה {number} (הודעות שהועברו לארכיון: {count}); העריכה נשלחת.'
+    forked: ⑂ הסתעפות לפני הנחיה {number}; הסשן המקורי {parent} לא השתנה. אפשר לערוך את ההנחיה למטה ולהקיש Enter כדי לשלוח.
+    nothing: (._.) אין הנחיות קודמות לחזור אליהן.
+    target_changed: (x_x) הסשן השתנה מאז שנבחרה הנחיה {number}; שום דבר לא הוסר. העריכה הוחזרה לתיבת הכתיבה.
+    invalid: (._.) אין הנחיה {value} — יש לבחור בין 1 ל-{total}.
+    usage: 'שימוש: /rewind [N | fork N]'
+    rewind_failed: '(x_x) החזרה לאחור נכשלה; ההיסטוריה לא שונתה: {error}'
   modern:
     thought_for: חשב במשך {seconds} שנ׳
     thought: חשב
@@ -1666,6 +1683,7 @@ cli:
     placeholder_busy_interrupt: אפשר להקליד כדי לשנות את כיוון התור · Tab שומר להמשך
     placeholder_busy_queue: אפשר להקליד הודעה שתישלח אחרי התור הזה
   billing:
+    subcommand_usage: 'שימוש: /billing [topup|upgrade]'
     load_failed_label: לא ניתן לטעון את פרטי החיוב
     not_logged_in: אין התחברות ל-Nous Portal.
     run_portal_then: יש להריץ `hermes portal` כדי להתחבר, ואז {cmd}.
@@ -1697,9 +1715,9 @@ cli:
     plan_free: חינם
     renews_suffix: ' · מתחדשת ב-{date}'
     plan_line: 'תוכנית: {plan}{renews}'
-    free_models_only_hint: '> Free · מודלים חינמיים בלבד. כדי לגשת למודלים בתשלום יש להריץ /subscription.'
-    low_balance_usage: '! יתרה נמוכה · נותרו {amount}. יש להריץ /topup או /subscription.'
-    usage_cta: /subscription לשינוי התוכנית · /topup להוספה ליתרה
+    free_models_only_hint: '> Free · מודלים חינמיים בלבד. כדי לגשת למודלים בתשלום יש להריץ /billing upgrade.'
+    low_balance_usage: '! יתרה נמוכה · נותרו {amount}. יש להריץ /billing topup או /billing upgrade.'
+    usage_cta: /billing upgrade לשינוי התוכנית · /billing topup להוספה ליתרה
     choice_cancel: ביטול
     choice_back: חזרה
     choice_go_back: חזרה
@@ -1727,6 +1745,20 @@ cli:
     desc_auto_reload: טעינה אוטומטית כשהיתרה נמוכה
     choice_monthly_limit: מגבלה חודשית
     desc_monthly_limit: הצגת תקרת ההוצאה החודשית (לקריאה בלבד)
+    keep_going_choice: המשך על חשבון קרדיטים
+    keep_going_desc: שימוש בקרדיטים כשהשימוש הכלול בתוכנית נגמר
+    keep_going_on_line: 'המשך על חשבון קרדיטים: פעיל (שימוש בקרדיטים כשהשימוש הכלול בתוכנית נגמר)'
+    keep_going_off_line: 'המשך על חשבון קרדיטים: כבוי (Hermes ממתין לאיפוס)'
+    keep_going_confirm_title: להמשיך על חשבון קרדיטים?
+    keep_going_confirm_body: 'שימוש בקרדיטים כשהשימוש הכלול בתוכנית נגמר. כבוי: Hermes ממתין לאיפוס.'
+    keep_going_turn_on: הפעלה
+    keep_going_keep_off_desc: 'להשאיר כבוי: Hermes ממתין לאיפוס'
+    keep_going_is_on_title: המשך על חשבון קרדיטים פעיל
+    keep_going_turn_off: כיבוי
+    keep_going_turn_off_desc: Hermes ממתין לאיפוס
+    keep_going_leave_on: השארה פעיל
+    keep_going_turned_on: '✅ המשך על חשבון קרדיטים: פעיל. הקרדיטים ישמשו כשהשימוש הכלול בתוכנית נגמר.'
+    keep_going_turned_off: '✅ המשך על חשבון קרדיטים: כבוי. Hermes ממתין לאיפוס.'
     cancelled: בוטל.
     cancelled_yellow: 🟡 בוטל.
     cancelled_no_funds: בוטל. לא נוספו כספים.
@@ -1784,16 +1816,16 @@ cli:
     monthly_cap_reached: 🔴 הגעת לתקרת ההוצאה החודשית.
     try_again_in_min: ' (אפשר לנסות שוב בעוד כ-{minutes} דק׳)'
     too_many_charges: 🟡 יותר מדי חיובים כרגע{mins}. זה לא כישלון תשלום.
-    remote_spending_needs_approval: 🔴 הוצאה מרחוק דורשת אישור — יש להריץ /topup כדי להתיר אותה, ואז לנסות שוב.
+    remote_spending_needs_approval: 🔴 הוצאה מרחוק דורשת אישור — יש להריץ /billing topup כדי להתיר אותה, ואז לנסות שוב.
     your_topup: הטעינה שלך
     charge_stepup_explain: כדי לחייב מהטרמינל הזה, יש להתיר הוצאה מרחוק פעם אחת. הדפדפן ייפתח לאישור, ואז החיוב של {amount} ימשיך כאן.
     charge_stepup_noninteractive: יש להריץ `hermes portal` ולהתיר הוצאה מרחוק, ואז לנסות שוב.
-    charge_stepup_declined: לא בוצע חיוב. אפשר להריץ /topup כשרוצים להתיר הוצאה מרחוק.
+    charge_stepup_declined: לא בוצע חיוב. אפשר להריץ /billing topup כשרוצים להתיר הוצאה מרחוק.
     charge_stepup_not_granted: לא ניתן להתיר הוצאה מרחוק — נדרש אישור של מנהל או בעלים של הארגון. הכרטיס לא חויב.
-    allowed_but_org_off: הוצאה מרחוק מותרת לטרמינל הזה, אבל היא עדיין כבויה בארגון. מנהל חיוב יכול להפעיל אותה מדף Hermes Agent בפורטל, ואז להריץ שוב /topup.
+    allowed_but_org_off: הוצאה מרחוק מותרת לטרמינל הזה, אבל היא עדיין כבויה בארגון. מנהל חיוב יכול להפעיל אותה מדף Hermes Agent בפורטל, ואז להריץ שוב /billing topup.
     allowed_no_card: הוצאה מרחוק הותרה — אבל עדיין אין כרטיס שמור.
     topup_on_portal_to_continue: כדי להמשיך יש לטעון יתרה ולנהל את החיוב בפורטל.
-    allowed_run_topup: הוצאה מרחוק הותרה. כדי להמשיך יש להריץ /topup.
+    allowed_run_topup: הוצאה מרחוק הותרה. כדי להמשיך יש להריץ /billing topup.
     choice_resume_topup: המשך הטעינה של {amount}
     desc_resume_topup: השלמת הרכישה הממתינה
     resume_topup_title: המשך הטעינה
@@ -1830,7 +1862,7 @@ cli:
     load_failed_label: לא ניתן לטעון את המנוי
     team_header: מנוי צוות
     a_team_org: ארגון צוות
-    team_connected: הטרמינל הזה מחובר ל-{org}. צוותים פועלים על יתרה משותפת · אפשר להוסיף כסף עם /topup.
+    team_connected: הטרמינל הזה מחובר ל-{org}. צוותים פועלים על יתרה משותפת · אפשר להוסיף כסף עם /billing topup.
     personal_note: מנויים אישיים מנוהלים בחשבון האישי.
     your_plan: התוכנית שלך
     cancels: מתבטלת
@@ -1848,7 +1880,7 @@ cli:
     low_balance: '! יתרה נמוכה · נותרו {amount}. כדאי להטעין או לשדרג לפני עצירה באמצע הרצה.'
     plan_changes_need_admin: שינוי תוכנית דורש מנהל או בעלים של הארגון.
     manage_url_line: 'ניהול המנוי: {url}'
-    open_then_rerun: יש לפתוח אותו בדפדפן ואז להריץ שוב /subscription.
+    open_then_rerun: יש לפתוח אותו בדפדפן ואז להריץ שוב /billing upgrade.
     start_subscription: הפעלת מנוי
     choose_plan: בחירת תוכנית
     start_opens_portal: הפעלת מנוי פותחת את הפורטל להוספת כרטיס.
@@ -1857,7 +1889,7 @@ cli:
     cancelled_no_plan_started: 🟡 בוטל. לא הופעלה תוכנית.
     opening_portal_to_start: פתיחת הפורטל להפעלת {plan}…
     open_url_to_start: 'לפתיחת הכתובת הזו כדי להפעיל את {plan}: {url}'
-    finish_in_browser: יש להשלים בדפדפן ואז להריץ שוב /subscription.
+    finish_in_browser: יש להשלים בדפדפן ואז להריץ שוב /billing upgrade.
     manage_your_subscription: ניהול המנוי
     desc_open_subscription_page: פתיחת דף המנוי בדפדפן
     choice_copy_link: העתקת הקישור
@@ -1912,14 +1944,14 @@ cli:
     pending_scheduled: תוזמן — התוכנית שלך לא משתנה היום. היא נשארת עד סוף תקופת החיוב ואז מתחלפת.
     pending_cancel_scheduled: תוזמן — התוכנית שלך נשארת פעילה עד סוף תקופת החיוב ואז מתבטלת. היום לא משתנה דבר.
     pending_resumed: בוטל — התוכנית הנוכחית נשארת.
-    rerun_to_review: אפשר להריץ שוב /subscription בכל עת כדי לעיין בזה.
+    rerun_to_review: אפשר להריץ שוב /billing upgrade בכל עת כדי לעיין בזה.
     stepup_explain: כדי לשנות תוכנית מהטרמינל, יש לאשר Remote Spending פעם אחת. הדפדפן ייפתח לאישור, ואז השינוי ימשיך כאן.
-    stepup_noninteractive: יש להריץ `hermes portal` ולאשר Remote Spending, ואז להריץ שוב /subscription.
+    stepup_noninteractive: יש להריץ `hermes portal` ולאשר Remote Spending, ואז להריץ שוב /billing upgrade.
     stepup_declined: לא בוצע שינוי. אפשר לאשר Remote Spending כשמוכנים.
     stepup_not_granted: לא ניתן לאשר Remote Spending — מנהל או בעלים של הארגון צריכים לאשר זאת עבור הארגון.
     remote_spending_not_allowed_yet: 🟡 Remote Spending עדיין לא מאושר. יש לאשר אותו ולנסות שוב.
     upgrade_ambiguous: 🟡 לא ניתן לאשר את השדרוג — ייתכן שהכרטיס חויב וייתכן שלא.
-    rerun_to_check_plan: יש להריץ שוב /subscription כדי לבדוק את התוכנית לפני ניסיון נוסף.
+    rerun_to_check_plan: יש להריץ שוב /billing upgrade כדי לבדוק את התוכנית לפני ניסיון נוסף.
   model:
     switched: '✓ המודל הוחלף: {model}'
     acting_model: 'המודל הפועל (מחויב על ההרצה): {model}'
@@ -1940,6 +1972,8 @@ cli:
     usage_switch_reasoning: החלפה וקביעת רמת חשיבה
     usage_switch_provider: החלפת ספק
     usage_refresh: טעינה מחדש של רשימות המודלים העדכניות
+    reset_none: כבר בשימוש ברירת המחדל שהוגדרה ({model}) — אין מה לאפס.
+    reset_no_default: אין model.default ב-config.yaml — אין למה לאפס.
     choice_switch_anyway: החלפה בכל זאת
     desc_switch_anyway: שימוש במודל הזה בסשן ה-Hermes הנוכחי.
     choice_cancel: ביטול
@@ -1951,7 +1985,6 @@ cli:
     cleared_picker_cache: מטמון בורר המודלים נוקה. מרעננים...
     moa_one_shot_queued: הרצת MoA חד-פעמית נוספה לתור עם התבנית {preset}; המודל הקודם ישוחזר אחרי התור הזה.
     normalized_model: המודל '{old}' נורמל ל-'{new}' עבור {provider}.
-    normalized_copilot_model: מודל ה-Copilot '{old}' נורמל ל-'{new}'.
     stripped_provider_prefix: קידומת הספק הוסרה מ-'{old}'; נעשה שימוש ב-'{new}' עבור {provider}.
     restored_from_session: 'המודל שוחזר מהסשן: {model}'
     could_not_load_config: '❌ לא ניתן לטעון את ההגדרות: {error}'
@@ -2090,6 +2123,7 @@ cli:
     images_attached_other: '📎 תמונות שצורפו: {count}'
     command_interrupted: הפקודה נקטעה.
     welcome: ברוכים הבאים ל-Hermes Agent! אפשר להקליד הודעה או /help לרשימת הפקודות.
+    vscode_images_hint: 'VS Code יכול להציג כאן תמונות ברזולוציה מלאה: יש להפעיל את terminal.integrated.enableImages בהגדרות.'
     activated_skills_label: 'מיומנויות מופעלות:'
     redaction_disabled_title: ⚠  הסתרת הסודות מושבתת
     redaction_disabled_body: (HERMES_REDACT_SECRETS={value}). מפתחות API וטוקנים עלולים להופיע כלשונם בפלט הצ׳אט, בקובצי JSON של סשנים וביומנים. יש להגדיר את {setting} ב-config.yaml כדי להפעיל מחדש.
@@ -2283,7 +2317,7 @@ cli:
   secret:
     bell_sudo: סיסמת sudo
     sudo_timeout: ⏱ הזמן הקצוב הסתיים — ממשיכים ללא sudo
-    sudo_received: ✓ הסיסמה התקבלה (שמורה במטמון לסשן)
+    sudo_received: ✓ הסיסמה התקבלה (נשמרת בזיכרון ומועברת ל-sudo בסשן הזה, לא למודל; פלט הפקודה עדיין מגיע למודל)
     sudo_skipped: ⏭ דולג
     bell_unlock: ביטול נעילה של {name}
     stays_locked: ⏭ {name} נשאר נעול
@@ -2365,6 +2399,9 @@ cli:
     invalid_count: (._.) מספר לא תקין {value} — יש להשתמש ב-/undo או ב-/undo N.
     removes_last_exchange: הפעולה מסירה מההיסטוריה את חילופי הדברים האחרונים בין המשתמש לעוזר.
     removes_last_turns: הפעולה מסירה מההיסטוריה את {count} תורות המשתמש האחרונים.
+  viewer_turn:
+    continued_on: ── ההמשך ב-{surface} ──
+    continued_elsewhere: ── ההמשך במקום אחר ──
   resume:
     tool_calls_one: '[קריאת כלי {count}: {names}]'
     tool_calls_other: '[{count} קריאות כלים: {names}]'
@@ -2429,7 +2466,7 @@ cli:
     delivering_leftover_steer: "⏩ ה-/steer שנותר נשלח כתור הבא: '{preview}'"
     reasoning_label: חשיבה
     reasoning_more_lines: '... (עוד {count} שורות — /reasoning full להצגה)'
-    billing_cta_nous: אפשר להריץ [bold]/topup[/] כדי להוסיף קרדיטים, או [bold]/subscription[/] כדי לשנות תוכנית.
+    billing_cta_nous: אפשר להריץ [bold]/billing topup[/] כדי להוסיף קרדיטים, או [bold]/billing upgrade[/] כדי לשנות תוכנית.
     billing_cta_provider: הוספת קרדיטים אצל {provider}
     your_provider: הספק שלך
     billing_cta_switch: או החלפת ספק באמצעות [bold]/model <model> --provider <provider>[/].
@@ -2517,7 +2554,7 @@ cli:
     battery_none_nothing_shown: לא זוהתה סוללה, ולכן לא יוצג כאן דבר
     battery_currently: ' — כרגע {reading}'
     battery_state: 'מחוון הסוללה: {state}{detail}'
-    battery_usage: 'שימוש: /battery [on|off|status]'
+    battery_usage: 'שימוש: /statusbar battery [on|off|status]'
     battery_on: מחוון הסוללה פועל{detail}
     battery_off: מחוון הסוללה כבוי
     latency_label: '{value} שנ׳'
@@ -2530,6 +2567,9 @@ cli:
     goal_turns: ⊙ יעד {used}/{max}
     goal: ⊙ יעד
     ctx_pinned: ' מוצמד'
+    ctx_fallback: ' גיבוי'
+    cache_live: ● חם
+    cache_cold: ○ קר
     stash_header_one: '📌 מחסן (פריטים: {count})'
     stash_header_other: 📌 מחסן ({count} פריטים)
     stash_footer: ↑↓ Enter=שחזור  D=מחיקה  Esc
@@ -2613,7 +2653,7 @@ cli:
       valid_scope: 'היקף:        ברירת המחדל היא לסשן בלבד, --global לשמירה קבועה'
       effort_set: ✓ רמת החשיבה הוגדרה ל-'{effort}' {scope}
     indicator:
-      usage: 'שימוש: /indicator [{styles}]'
+      usage: 'שימוש: /statusbar indicator [{styles}]'
       status: 'סגנון מחוון העבודה: {style}'
       unknown_style: '(._.) סגנון מחוון לא ידוע: {arg}'
       label: סגנון מחוון העבודה
@@ -2629,7 +2669,7 @@ cli:
       progress_save: ┊ שומר…
       progress_drawing: ┊ מצייר {state}…
       describe_prompt: '(o_o) תיאור חיית המחמד: '
-      usage: '(o_o) שימוש: /hatch <description>  (למשל /hatch a tiny cyber fox)'
+      usage: '(o_o) שימוש: /pet hatch <description>  (למשל /pet hatch a tiny cyber fox)'
       default_name: חיית מחמד
       designing: (o_o) מעצב את '{concept}'… (דקה של קריאות למודל תמונות)
       base_failed: '(x_x) לא ניתן ליצור מראה בסיסי: {error}'
@@ -2668,9 +2708,9 @@ cli:
       chat_turn_undone: תור השיחה בוטל כדי להתאים למצב הקבצים ששוחזר.
     snapshot:
       unknown_subcommand: 'תת-פקודה לא מוכרת: {subcommand}'
-      usage: 'שימוש: /snapshot [list|create [label]|restore <id>|prune [N]]'
+      usage: 'שימוש: /backup snapshot [list|create [label]|restore <id>|prune [N]]'
       none_yet: אין עדיין תמונות מצב.
-      create_hint: 'ליצירת תמונת מצב: /snapshot create [label]'
+      create_hint: 'ליצירת תמונת מצב: /backup snapshot create [label]'
       list_header: 'תמונות מצב ({dir}/state-snapshots/):'
       col_num: '#'
       col_id: ID
@@ -2679,21 +2719,21 @@ cli:
       col_label: תווית
       created: 'תמונת מצב נוצרה: {snapshot_id}'
       nothing_to_snapshot: לא נמצאו קובצי מצב לשמירה בתמונת מצב.
-      usage_restore: 'שימוש: /snapshot restore <snapshot-id>'
+      usage_restore: 'שימוש: /backup snapshot restore <snapshot-id>'
       most_recent: 'האחרונה: {snapshot_id}'
       invalid_number: מספר תמונת מצב לא תקין. יש לבחור 1-{max}.
       restored: 'המצב שוחזר מתוך: {snapshot_id}'
       restart_recommended: מומלץ להפעיל מחדש את תהליכי ה-Gateway/לוח הבקרה כדי שיטענו את השינויים ב-state.db.
       not_found: 'תמונת המצב לא נמצאה: {snapshot_id}'
       restore_incomplete: תמונת המצב {snapshot_id} לא שוחזרה במלואה; חלק מהקבצים נדחו (פרטים ביומנים)
-      usage_prune: 'שימוש: /snapshot prune [keep-count]'
+      usage_prune: 'שימוש: /backup snapshot prune [keep-count]'
       pruned: 'נמחקו תמונות מצב ישנות: {deleted} (נשמרות {keep}).'
     export:
-      usage: 'שימוש: /export [profile] [-o output.tar.gz]'
+      usage: 'שימוש: /backup export [profile] [-o output.tar.gz]'
       exported: ✓ '{name}' יוצא אל {path}
-      share_hint: 'לשיתוף: המשתמש השני מריץ /import או `hermes profile import <archive>`.'
+      share_hint: 'לשיתוף: המשתמש השני מריץ /backup import או `hermes profile import <archive>`.'
     import:
-      usage: 'שימוש: /import <archive.tar.gz> [--name <name>]'
+      usage: 'שימוש: /backup import <archive.tar.gz> [--name <name>]'
       imported: ✓ הפרופיל '{name}' יובא אל {path}
       wrapper_created: 'נוצר סקריפט עטיפה: {path}'
       use_it: 'לשימוש: hermes -p {name}'
@@ -2779,7 +2819,7 @@ cli:
       resumed_other: ↻ הסשן {session_id}{title} חודש ({count} הודעות משתמש, {total} בסך הכול)
       resumed_empty: ↻ הסשן {session_id}{title} חודש — אין הודעות, מתחילים מחדש.
       not_found: 'הסשן לא נמצא: {target}'
-      not_found_hint: אפשר להשתמש ב-/sessions או ב-`hermes sessions list` כדי לראות את הסשנים הזמינים.
+      not_found_hint: אפשר להשתמש ב-/resume או ב-`hermes sessions list` כדי לראות את הסשנים הזמינים.
       compressed_redirect: הסשן {session_id} נדחס לתוך {resolved_id}; ממשיכים בסשן הצאצא עם התמליל שלך.
     sessions:
       none_yet: (._.) אין עדיין סשנים קודמים.
@@ -2917,12 +2957,6 @@ cli:
       engine_lightpanda: 'מנוע: Lightpanda — {reason} (ללא צילומי מסך)'
       binary: 'קובץ הפעלה: {path}'
       binary_not_found: ⚠ קובץ ההפעלה של lightpanda לא נמצא — {hint}
-      use_usage: 'שימוש: /browser use [off]'
-      use_on_hint: /browser use       — מעבר למצב Browser Use (browser_exec דרך CLI 3.0)
-      use_off_hint: /browser use off   — חזרה לכלי הדפדפן המובנים
-      use_enabled: 🌐 מצב Browser Use הופעל — browser_exec דרך Browser Use CLI 3.0
-      use_disabled: 🌐 מצב Browser Use כובה — כלי הדפדפן המובנים שוחזרו
-      session_reset: הסשן אופס. תצורת הכלים החדשה פעילה.
       scheme_missing: (חסר)
       unsupported_scheme: '⚠ סכמת כתובת דפדפן לא נתמכת: {scheme} (צפויה אחת מאלה: http, https, ws, wss)'
       invalid_port: '⚠ פורט לא חוקי בכתובת הדפדפן: {url}'
@@ -2944,43 +2978,22 @@ cli:
       already_default: הדפדפן לא מחובר לדפדפן חי ממשפחת Chromium (כבר במצב ברירת המחדל)
       disconnected: 🌐 הדפדפן נותק מהדפדפן החי ממשפחת Chromium
       reverted: כלי הדפדפן חזרו למצב ברירת המחדל (headless מקומי או ספק ענן)
-      status_lightpanda: '🌐 דפדפן: Lightpanda מקומי (agent-browser --engine lightpanda)'
+      status_lightpanda: '🌐 דפדפן: Lightpanda מקומי (lightpanda serve)'
       status_lightpanda_note: '⚡ Lightpanda: ניווט מהיר יותר, ללא תמיכה בצילומי מסך'
-      status_lightpanda_fallback: חזרה אוטומטית ל-Chromium לצילומי מסך ולפקודות שנכשלו
-      status_chrome: '🌐 דפדפן: Chromium מקומי במצב headless (agent-browser --engine chrome)'
-      status_auto: '🌐 דפדפן: Chromium מקומי במצב headless (agent-browser)'
-      status_browser_use: '🌐 דפדפן: מצב Browser Use (browser_exec דרך Browser Use CLI 3.0)'
-      status_browser_use_note: Chrome מקומי דרך CDP, או דפדפני ענן של Browser Use
-      status_use_off_hint: /browser use off      — חזרה לכלי הדפדפן המובנים
+      status_auto: '🌐 דפדפן: Chromium מקומי במצב headless'
       status_connected: '🌐 דפדפן: מחובר לדפדפן חי ממשפחת Chromium דרך CDP'
       status_reachable: 'סטטוס: ✓ נגיש'
       status_unreachable: 'סטטוס: ⚠ לא נגיש (ייתכן שהדפדפן לא פועל)'
       status_cloud: '🌐 דפדפן: {provider} (ענן)'
       status_connect_hint: /browser connect      — חיבור לדפדפן החי שלך ממשפחת Chromium
       status_disconnect_hint: /browser disconnect   — חזרה לברירת המחדל
-      usage: 'שימוש: /browser connect|disconnect|status|use'
+      usage: 'שימוש: /browser connect|disconnect|status'
       usage_connect: connect      חיבור כלי הדפדפן לסשן הדפדפן החי שלך ממשפחת Chromium
       usage_disconnect: disconnect   חזרה ל-backend הדפדפן של ברירת המחדל
       usage_status: status       הצגת מצב הדפדפן הנוכחי
-      usage_use: use [off]    מעבר למצב Browser Use (CLI 3.0) / חזרה לכלים המובנים
       remote_gateway: /browser connect ו-/browser disconnect מנהלים דפדפן ממשפחת Chromium במארח ה-Gateway — זמין רק בחיבור ל-Gateway מקומי.
       checking: בודק ניפוי באגים מרוחק של דפדפן ממשפחת Chromium בכתובת {url}...
-      new_sessions_only: חל על סשנים חדשים — הסשן הזה שומר על הכלים הנוכחיים (/new להתחלת סשן חדש).
       status_gateway_default: '🌐 דפדפן: ה-backend של הדפדפן כברירת מחדל ב-Gateway (ללא חיבור CDP חי)'
-    heartbeat:
-      label: פעימות לב
-      paused: '⏸ פעימת הלב הושהתה: {prompt}'
-      none_set: לא הוגדרה פעימת לב.
-      none_to_resume: אין פעימת לב לחידוש.
-      resumed: '▶ פעימת הלב חודשה (כל {interval}): {prompt}'
-      cleared: ✓ פעימת הלב נמחקה.
-      usage: 'שימוש: /heartbeat every <interval> <prompt>   (למשל /heartbeat every 10m Check CI)'
-      usage_also: 'וגם: /heartbeat status | pause | resume | clear'
-      interval_too_small: המרווח קטן מדי — המינימום הוא {min_seconds} שנ׳.
-      prompt_required: 'שימוש: /heartbeat every <interval> <prompt> — ההנחיה נדרשת.'
-      invalid_label: פעימת לב לא חוקית
-      set: '♥ פעימת לב הוגדרה (כל {interval}): {prompt}'
-      set_note: 'מופעלת כתור רגיל בכל פעם שהסשן במנוחה והמרווח חלף. לניהול: /heartbeat pause | resume | clear; קיימת רק כל עוד תהליך ה-Hermes הזה רץ — לתזמונים קבועים יש להשתמש ב-`hermes cron`.'
     refine:
       nothing_yet: אין עדיין מה לחדד — יש לשלוח הודעה קודם.
       empty: אין עדיין מה לחדד — השיחה ריקה.
@@ -2999,8 +3012,8 @@ cli:
       goal_defers_note: 'הערה: /goal פעיל מנהל את הסשן הזה — התעוררויות הלולאה נדחות עד שהיעד מסתיים, מושהה או נחנה.'
     subgoal:
       no_goal: אין מטרה פעילה. אפשר להגדיר אחת עם /goal <text>.
-      usage_remove: 'שימוש: /subgoal remove <n>'
-      remove_needs_int: '/subgoal remove: <n> חייב להיות מספר שלם (אינדקס שמתחיל ב-1).'
+      usage_remove: 'שימוש: /goal remove <n>'
+      remove_needs_int: '/goal remove: <n> חייב להיות מספר שלם (אינדקס שמתחיל ב-1).'
       removed: '✓ הוסרה מטרת משנה {index}: {text}'
       cleared_one: ✓ נוקתה מטרת משנה {count}.
       cleared_other: ✓ נוקו {count} מטרות משנה.
@@ -3023,7 +3036,7 @@ cli:
       editor_failed: '(>_<) לא ניתן לפתוח את העורך: {error}'
       empty: (._.) הנחיה ריקה — שום דבר לא נשלח.
     focus:
-      usage: 'שימוש: /focus [on|off|status]'
+      usage: 'שימוש: /verbose focus [on|off|status]'
     toggle:
       save_failed: לא ניתן לשמור את ההגדרה {setting} ב-config.yaml
     footer:
@@ -3068,6 +3081,7 @@ cli:
     type_help: 'הרשימה המלאה: /help.'
     ambiguous: 'פקודה דו-משמעית: {command}'
     did_you_mean_many: 'אולי הכוונה ל: {candidates}?'
+    messaging_only: "{command} פועלת בצ'אטים של הודעות (Telegram, Discord, Slack, …), לא ב-CLI — שום דבר לא נשלח."
   config:
     title: (^_^) הגדרות
     loaded: (נטען)
@@ -3155,7 +3169,7 @@ cli:
   mcp_watch:
     changed_reload_skipped: 🔄 הגדרות שרת ה-MCP השתנו — הטעינה מחדש דולגה (טעינה אוטומטית מושבתת).
     not_applied_run: 'ההגדרות החדשות עדיין לא הוחלו. כדי להחיל אותן עכשיו, יש להריץ:'
-    cache_note: '⚠️  הערה: /reload-mcp בונה מחדש את ערכת הכלים ומבטל את מטמון ההנחיות של הספק (ההודעה הבאה תשלח מחדש את כל טוקני הקלט).'
+    cache_note: '⚠️  הערה: /reload mcp בונה מחדש את ערכת הכלים ומבטל את מטמון ההנחיות של הספק (ההודעה הבאה תשלח מחדש את כל טוקני הקלט).'
     changed_reloading: 🔄 הגדרות שרת ה-MCP השתנו — טוענים מחדש את החיבורים...
   plugin:
     command_error: 'שגיאה בפקודת התוסף: {error}'
@@ -3167,7 +3181,7 @@ cli:
     timed_out: הזמן הקצוב לפקודה המהירה הסתיים (30 שנ׳)
     error: 'שגיאה בפקודה מהירה: {error}'
   reload_mcp:
-    title: ⚠️  /reload-mcp — אזהרה על ביטול מטמון ההנחיות
+    title: ⚠️  /reload mcp — אזהרה על ביטול מטמון ההנחיות
     detail: "טעינה מחדש של שרתי ה-MCP בונה מחדש את ערכת הכלים של הסשן\nומבטלת את מטמון ההנחיות של הספק. ההודעה הבאה תשלח מחדש\nאת כל טוקני הקלט (עלול להיות יקר במודלים עם הקשר ארוך\nאו רמת חשיבה גבוהה)."
     choice_once: אישור חד-פעמי
     choice_once_hint: טעינה מחדש עכשיו
@@ -3176,7 +3190,7 @@ cli:
     choice_cancel: ביטול
     choice_cancel_hint: השארת כלי ה-MCP ללא שינוי
     unchanged: כלי ה-MCP לא שונו.
-    always_msg: 🔒 מעכשיו /reload-mcp ירוץ ללא אישור.
+    always_msg: 🔒 מעכשיו /reload mcp ירוץ ללא אישור.
     once_verb: טוענים מחדש
     reloading: 🔄 טוענים מחדש את שרתי ה-MCP...
     reconnected: '♻️  חוברו מחדש: {names}'
@@ -3189,6 +3203,10 @@ cli:
     total: '📚 מיומנויות זמינות: {count}'
     added_header: '➕ מיומנויות שנוספו:'
     removed_header: '➖ מיומנויות שהוסרו:'
+  gateway_restart:
+    waiting: Hermes מופעל מחדש כדי להשלים עדכון או הפעלה מחדש; ממתינים שיחזור…
+    timed_out: Hermes לא חזר מההפעלה מחדש בזמן. כדאי לבדוק את `hermes gateway status` ואז להפעיל שוב את `hermes`.
+    stopped: ההמתנה להפעלה מחדש של Hermes הופסקה; שום דבר לא הופעל.
   session_store:
     unavailable_rich: "[bold yellow]⚠ מאגר הסשנים אינו זמין[/bold yellow] — השיחה הזו [bold]לא תישמר[/bold] ולא תהיה אפשרות לחדש אותה בהמשך. גם החיפוש בסשנים קודמים מושבת.\n  סיבה: {reason}.\n  {action}\n  [dim]פרטים: {details}[/dim]"
     unavailable_plain: 'אזהרה: מאגר הסשנים אינו זמין — השיחה הזו לא תישמר ולא תהיה אפשרות לחדש אותה בהמשך. סיבה: {reason}. {action}'
@@ -3233,6 +3251,7 @@ cli:
     label_current_context: 'הקשר נוכחי:'
     label_messages: 'הודעות:'
     label_compressions: 'דחיסות:'
+    label_prompt_cache: 'מטמון הנחיות:'
   verbose:
     label_off: 'התקדמות כלים: OFF'
     detail_off: מצב שקט, רק התשובה הסופית.
@@ -3242,6 +3261,7 @@ cli:
     detail_all: הצגת כל קריאה לכלי.
     label_verbose: 'התקדמות כלים: VERBOSE'
     detail_verbose: ארגומנטים מלאים, תוצאות ובלוקי חשיבה.
+    usage: 'שימוש: /verbose [off|new|all|verbose] · /verbose focus [on|off|status]'
   whoami:
     you_label: 'זהות:'
     you_value: cli (טרמינל מקומי)
@@ -3470,7 +3490,7 @@ tips:
   t022: /browser connect מחבר את כלי הדפדפן לדפדפן ממשפחת Chromium שרץ אצלך, דרך CDP.
   t023: /plugins מציג את התוספים המותקנים ואת המצב שלהם.
   t024: /cron מנהל משימות מתוזמנות — אפשר להגדיר הנחיות חוזרות עם שליחה לכל פלטפורמה.
-  t025: /reload-mcp טוען מחדש את הגדרות שרתי MCP בלי הפעלה מחדש.
+  t025: /reload mcp טוען מחדש את הגדרות שרתי MCP בלי הפעלה מחדש.
   t026: /usage מציג שימוש בטוקנים, פירוט עלויות ומשך הסשן.
   t027: /insights מציג נתוני שימוש של 30 הימים האחרונים.
   t028: /paste בודק אם יש תמונה בלוח ומצרף אותה להודעה הבאה.
@@ -3517,7 +3537,7 @@ tips:
   t069: hermes skills tap add myorg/skills-repo מוסיף מקור מיומנויות מותאם מ-GitHub.
   t070: hermes skills snapshot export setup.json מייצא את הגדרות המיומנויות לגיבוי או לשיתוף.
   t071: hermes mcp add github --command npx מוסיף שרתי MCP משורת הפקודה.
-  t072: hermes mcp serve מריץ את Hermes עצמו כשרת MCP עבור סוכנים אחרים.
+  t072: hermes mcp-serve מריץ את Hermes עצמו כשרת MCP עבור סוכנים אחרים.
   t073: hermes auth add מאפשר להוסיף כמה מפתחות API לסבב במאגר האישורים.
   t074: hermes completion bash >> ~/.bashrc מפעיל השלמה ב-Tab לכל הפקודות והפרופילים.
   t075: hermes logs -f עוקב אחרי agent.log בזמן אמת. --level WARNING --since 1h מסננים את הפלט.
@@ -3543,7 +3563,7 @@ tips:
   t095: 'הגדרת approvals.mode: smart מאפשרת ל-LLM לאשר אוטומטית פקודות בטוחות ולדחות אוטומטית פקודות מסוכנות.'
   t096: הגדרת fallback_model ב-config.yaml מעבירה אוטומטית לספק גיבוי במקרה של כשל.
   t097: 'הגדרת privacy.redact_pii: true מבצעת hash למזהי משתמשים ולמספרי טלפון לפני השליחה ל-LLM.'
-  t098: 'הגדרת browser.record_sessions: true מקליטה אוטומטית סשני דפדפן כסרטוני WebM.'
+  t098: 'הגדרת browser.headed: true מאפשרת לצפות בחלון Chromium המקומי בזמן שהסוכן גולש.'
   t099: 'הגדרת worktree: true ב-config.yaml יוצרת תמיד git worktree (כמו hermes -w).'
   t100: 'הגדרת security.website_blocklist.enabled: true חוסמת דומיינים מסוימים בכלי האינטרנט.'
   t101: 'הגדרת cron.wrap_response: false שולחת את פלט הסוכן הגולמי בלי הכותרת העליונה/התחתונה של cron.'
@@ -3560,8 +3580,8 @@ tips:
   t112: patch תומך בפורמט V4A לעריכות מרובות קבצים בקריאה אחת.
   t113: read_file מציע שמות קבצים דומים כשקובץ לא נמצא.
   t114: read_file מונע כפילויות אוטומטית — קריאה חוזרת של קובץ שלא השתנה מחזירה תשובה מקוצרת.
-  t115: browser_vision מצלם מסך ומנתח אותו עם AI — עובד עם CAPTCHA ותוכן חזותי.
-  t116: browser_console יכול להריץ ביטויי JavaScript בהקשר של הדף.
+  t115: הגדרת browser.user_data_dir לתיקייה שומרת פרופיל Chromium קבוע אחד, כך שההתחברויות לאתרים נשמרות בין סשנים.
+  t116: browser.chromium_args מוסיף דגלי Chromium נוספים לסשני דפדפן מקומיים, למשל --lang=de.
   t117: image_generate יוצר תמונות עם FLUX 2 Pro והגדלה אוטומטית פי 2.
   t118: text_to_speech ממיר טקסט לשמע — מושמע כבועות קוליות ב-Telegram.
   t119: send_message יכול להגיע לכל פלטפורמת הודעות מחוברת מתוך סשן.
@@ -3625,13 +3645,13 @@ tips:
   t177: Hermes טוען הקשר פרויקט מ-.hermes.md, AGENTS.md, CLAUDE.md או .cursorrules (ההתאמה הראשונה).
   t178: קובצי AGENTS.md בתתי-תיקיות מתגלים בהדרגה ככל שהסוכן נכנס לתיקיות.
   t179: קובצי הקשר מוגבלים ל-20,000 תווים עם קיצוץ חכם של ההתחלה והסוף.
-  t180: 'חמישה ספקי דפדפן: Chromium מקומי, Browserbase, Browser Use, Camofox ו-Firecrawl.'
-  t181: Camofox הוא דפדפן נגד זיהוי — גרסה של Firefox עם זיוף טביעת אצבע ב-C++.
-  t182: browser_navigate מחזיר אוטומטית תמונת מצב של הדף — אין צורך לקרוא ל-browser_snapshot אחר כך.
-  t183: browser_vision עם annotate=true מוסיף תוויות ממוספרות על רכיבים אינטראקטיביים.
-  t184: hermes mcp פותח בורר אינטראקטיבי של שרתי MCP שאושרו על ידי Nous, שאפשר להתקין בהקשה אחת.
-  t185: hermes mcp catalog מציג את שרתי ה-MCP שאושרו על ידי Nous ומגיעים עם המאגר.
-  t186: hermes mcp install <name> מתקין פריט מהקטלוג, מבקש פרטי גישה ומאפשר לבחור אילו מהכלים שלו להפעיל.
+  t180: 'backends לדפדפן: Chromium מקומי, Lightpanda, Browserbase, Browser Use ו-Firecrawl — ובנוסף Camofox כתוסף.'
+  t181: 'Camofox (Firefox נגד זיהוי) הוא עכשיו תוסף: hermes plugins install camofox.'
+  t182: browser_exec מריץ כמה צעדי דפדפן בקריאת Python אחת — ניווט, חילוץ ולחיצה יחד.
+  t183: 'browser.dialog_policy קובע איך מטופלים חלונות דו-שיח מובנים של הדף: must_respond (הסוכן משיב עם browser_dialog), auto_dismiss או auto_accept.'
+  t184: hermes mcp add <name> --url <url> --auth oauth מחבר שרת MCP מרוחק ומבצע התחברות עם OAuth.
+  t185: hermes mcp configure <name> פותח רשימת סימון לבחירת הכלים של השרת שהסוכן רואה.
+  t186: hermes mcp test <name> מתחבר לשרת MCP מוגדר ומציג את הכלים שלו. כדאי להריץ אותו מיד אחרי הוספת שרת.
   t187: שרתי MCP מוגדרים ב-config.yaml — יש תמיכה גם ב-stdio וגם ב-HTTP.
   t188: 'סינון כלים לכל שרת: tools.include מגדיר רשימת היתר ו-tools.exclude רשימת חסימה לכלים מסוימים.'
   t189: שרתי MCP יוצרים ערכות כלים אוטומטית בזמן ריצה — hermes tools יכול להפעיל או לכבות אותן לכל פלטפורמה.
@@ -3694,7 +3714,7 @@ tips:
   t246: משתנה הסביבה HERMES_HOME_MODE (אוקטלי, למשל 0701) מגדיר הרשאות תיקייה מותאמות למעבר של שרת אינטרנט.
   t247: 'מצב קונטיינר: אם מניחים .container-mode ב-HERMES_HOME, ה-CLI במחשב המארח עובר אוטומטית לריצה בתוך הקונטיינר.'
   t248: 'ל-Ctrl+C יש 5 רמות עדיפות: ביטול הקלטה → ביטול בקשות → ביטול בורר → עצירת הסוכן → יציאה.'
-  t249: כל עצירה במהלך ריצת סוכן נרשמת ב-~/.hermes/interrupt_debug.log עם חותמות זמן.
+  t249: עצירות במהלך ריצת סוכן נרשמות ב-agent.log (צפייה עם `hermes logs`); להתחקות מפורטת יש להגדיר HERMES_DEBUG_INTERRUPT=1.
   t250: BROWSER_CDP_URL מחבר את כלי הדפדפן לכל דפדפן ממשפחת Chromium שרץ — מקבל WebSocket, HTTP או host:port.
   t251: BROWSERBASE_ADVANCED_STEALTH=true מפעיל הגנה מתקדמת נגד זיהוי עם Chromium מותאם (Scale Plan).
   t252: ה-CLI עובר אוטומטית למצב קומפקטי בטרמינלים צרים מ-80 עמודות.
@@ -3707,7 +3727,7 @@ tips:
   t259: מודלים של GPT ו-Codex מקבלים הנחיות מערכת מיוחדות למשמעת בשימוש בכלים ולשימוש חובה בכלים.
   t260: מודלים של Gemini מקבלים הוראות מותאמות לנתיבים מוחלטים, קריאות מקבילות לכלים ופקודות לא אינטראקטיביות.
   t261: אפשר להגדיר את context.engine ב-config.yaml לשם של תוסף כדי להשתמש באסטרטגיות חלופיות לניהול הקשר.
-  t262: תמונות מצב של דפי דפדפן מעל 15,000 תווים מקוצצות או מסוכמות אוטומטית; תמונת המצב המלאה נשמרת ב-cache/web לקריאה בעמודים עם read_file.
+  t262: עם דפדפן ענן, כתובות localhost ו-LAN נפתחות במקום זאת ב-Chromium מקומי (browser.auto_local_for_private_urls, פעיל כברירת מחדל).
   t263: 'המדחס מבצע מעבר מקדים זול: פלטי כלים מעל 200 תווים מוחלפים בממלאי מקום לפני שה-LLM רץ.'
   t264: כשדחיסה נכשלת, ניסיונות נוספים מושהים ל-10 דקות כדי לא להעמיס על ה-API.
   t265: פקודות מסוכנות ארוכות (מעל 70 תווים) מקבלות אפשרות 'view' בבקשת האישור, כדי לראות קודם את הטקסט המלא.
@@ -3720,7 +3740,7 @@ tips:
   t272: GPT-5 ו-Codex משתמשים בתפקיד 'developer' במקום 'system' בפורמט ההודעות.
   t273: "דריסות עזר לכל משימה: auxiliary.vision.provider, auxiliary.compression.model וכו' ב-config.yaml."
   t274: לקוח העזר מתייחס ל-'main' ככינוי לספק — הוא מתפרש כספק והמודל הראשיים שלך בפועל.
-  t275: hermes claw migrate --dry-run מציג תצוגה מקדימה של מיגרציה מ-OpenClaw בלי לכתוב דבר.
+  t275: hermes import-agent openclaw --dry-run מציג תצוגה מקדימה של מיגרציה מ-OpenClaw בלי לכתוב דבר.
   t276: נתיבי קבצים שהודבקו עם מירכאות או רווחים מוברחים מטופלים אוטומטית — אין צורך בניקוי ידני.
   t277: פקודות לוכסן אף פעם לא מפעילות את כיווץ ההדבקה הגדולה — /command עם ארגומנטים גדולים עובדת כמו שצריך.
   t278: במצב עצירה, פקודות לוכסן שמוקלדות בזמן ריצת הסוכן עוקפות את לוגיקת העצירה ורצות מיד.
@@ -3731,7 +3751,7 @@ tips:
   t283: ההסגר של המיומנויות ב-~/.hermes/skills/.hub/quarantine/ מחזיק מיומנויות שממתינות לבדיקת אבטחה.
   t284: /steer <prompt> מזריק הערה אחרי קריאת הכלי הבאה — כך אפשר לכוון באמצע משימה בלי לעצור אותה.
   t285: /goal <text> מגדיר יעד קבוע בסגנון Ralph-loop — Hermes ממשיך אוטומטית מתור לתור עד ששופט קובע שהמשימה הושלמה.
-  t286: /snapshot create [label] שומר תמונת מצב מלאה של הגדרות Hermes; /snapshot restore <id> מחזיר אותה מאוחר יותר.
+  t286: /backup snapshot create [label] שומר תמונת מצב מלאה של הגדרות Hermes; /backup snapshot restore <id> מחזיר אותה מאוחר יותר.
   t287: /copy [N] מעתיק ללוח את התגובה האחרונה של העוזר, או עם מספר — את התגובה ה-N מהסוף.
   t288: /redraw מצייר מחדש את כל הממשק ומתקן שיבושי תצוגה אחרי שינוי גודל ב-tmux או שאריות של בחירה בעכבר.
   t289: '/agents (כינוי: /tasks) מציג סוכנים פעילים ומשימות רקע רצות בסשן הנוכחי.'
@@ -3786,12 +3806,12 @@ tips:
   t338: '/status מציג מידע על הסשן במבט אחד: מזהה, כותרת, מודל, שימוש בטוקנים וזמן שחלף.'
   t339: /image <path> מצרף קובץ תמונה מקומי להנחיה הבאה, בלי הדבקה או גרירה.
   t340: /platforms מציג את מצב החיבור של ה-Gateway ושל פלטפורמות ההודעות ישירות מתוך הצ'אט.
-  t341: /commands מציג בעמודים את הרשימה המלאה של פקודות הלוכסן והמיומנויות המותקנות — שימושי בפלטפורמות בלי השלמה ב-Tab.
+  t341: /help מציג בעמודים את הרשימה המלאה של פקודות הלוכסן והמיומנויות המותקנות — שימושי בפלטפורמות בלי השלמה ב-Tab.
   t342: /toolsets מציג את כל ערכות הכלים הזמינות, כדי לדעת מה -t/--toolsets מקבל.
   t343: /voice tts מפעיל או מכבה מצב TTS בלבד — הסוכן עונה בקול, אבל ההנחיות עדיין מוקלדות.
-  t344: /reload-skills סורק מחדש את ~/.hermes/skills/ כך שמיומנויות חדשות מופיעות בלי להפעיל מחדש את הסשן.
-  t345: /indicator kaomoji|emoji|unicode|ascii בוחר את סגנון מחוון העבודה ב-TUI שמוצג בזמן ריצות של הסוכן.
-  t346: /debug מעלה חבילת תמיכה (מידע מערכת + לוגים) ומחזיר קישורים לשיתוף — עובד גם בצ'אט.
+  t344: /reload skills סורק מחדש את ~/.hermes/skills/ כך שמיומנויות חדשות מופיעות בלי להפעיל מחדש את הסשן.
+  t345: /statusbar indicator kaomoji|emoji|unicode|ascii בוחר את סגנון מחוון העבודה ב-TUI שמוצג בזמן ריצות של הסוכן.
+  t346: /debug upload מעלה סיכום (גרסאות, מפתחות הגדרה, ספירת שגיאות; בלי טקסט מהיומנים) ומחזיר קישור לשיתוף — עובד גם בצ'אט.
   t347: 'hermes -z "<prompt>" הוא מצב חד-פעמי טהור: התשובה הסופית ב-stdout ותו לא — אידיאלי להעברה בצינור בסקריפטים.'
   t348: hermes chat --pass-session-id מזריק את מזהה הסשן להנחיית המערכת, כך שהסוכן יכול להתייחס אליו.
   t349: hermes chat --image path/to/pic.png מצרף תמונה מקומית לשאילתת -q אחת בלי שלב העלאה נפרד.
@@ -3835,3 +3855,26 @@ tips:
     p09: הסבר את השגיאה הזו ואיך לתקן אותה
     p10: קבע תזכורת או תזמן משימה חוזרת
     p11: אפשר להקליד / לעיון בפקודות, או Ctrl+P ללוח הפקודות
+plan_usage:
+  basis_line: 1× = המחיר של {model}
+  resets_in: מתאפס בעוד {duration}
+  resets_soon: מתאפס בקרוב
+  limit_reached: נוצלה המגבלה ה{name} · {resets}
+  limit_day: יומית
+  limit_week: שבועית
+  limit_month: חודשית
+  limit_top_tier: חודשית למודלים גדולים
+  then_credits: מודלים בתשלום משתמשים עכשיו בקרדיטים (תשלום לפי שימוש)
+  then_credits_large: מודלים גדולים משתמשים עכשיו בקרדיטים (תשלום לפי שימוש)
+  then_wait: רק מודלים חינמיים עד אז
+  then_wait_large: מודלים גדולים מושהים עד אז
+shared:
+  no_provider_for_profile: "לפרופיל '{profile}' לא הוגדר ספק מודל. בחירת הספק היא לכל פרופיל בנפרד: יש להריץ `hermes -p {profile} model` או להגדיר model.provider ב-{config_path}."
+  undo_rollback:
+    list: '↶ קבצים שהשתנו בתורות שבוטלו: {files}. אפשר להריץ /rollback כדי לראות נקודות שמירה ולשחזר אותם.'
+    more: +{count} נוספים
+commands:
+  retired: '`/{old}` היא עכשיו `/{new}`.'
+  platforms_messaging_only: "`/platforms {action}` פועלת על המתאם של שער שרץ: יש לשלוח אותה מצ'אט של הודעות."
+  backup_usage: "שימוש: /backup <subcommand>\n/backup snapshot [list|create [label]|restore <id>|prune [N]] — תמונות מצב של ההגדרות והמצב של Hermes\n/backup export [profile] [-o output.tar.gz] — ייצוא פרופיל לארכיון שאפשר לשתף\n/backup import <archive.tar.gz> [--name <name>] — ייבוא ארכיון פרופיל משותף כפרופיל חדש"
+  reload_usage: "שימוש: /reload <mcp|skills>\n/reload mcp — טעינה מחדש של שרתי MCP מההגדרות\n/reload skills — סריקה מחדש של ~/.hermes/skills/ לאיתור מיומנויות שהותקנו או הוסרו"

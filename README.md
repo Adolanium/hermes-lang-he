@@ -11,7 +11,7 @@
   A Hebrew language pack for Hermes Agent: the CLI, the messaging gateway, the TUI and Hermes Desktop.
   Desktop flips to a right-to-left layout; prompts, replies and tips come back in Hebrew.
 
-  <sub>POWERED BY <a href="https://github.com/NousResearch/hermes-agent">HERMES AGENT</a> &nbsp;·&nbsp; COMMUNITY PLUGIN &nbsp;·&nbsp; VERSION 0.1.0</sub>
+  <sub>POWERED BY <a href="https://github.com/NousResearch/hermes-agent">HERMES AGENT</a> &nbsp;·&nbsp; COMMUNITY PLUGIN &nbsp;·&nbsp; VERSION 0.1.1</sub>
 
   <br /><br />
 
@@ -27,9 +27,9 @@ Hermes does not ship Hebrew, so this pack brings all three catalogs:
 
 | Surface | File | Translated | Covers |
 | --- | --- | --- | --- |
-| Core | `locales/he.yaml` | 3,396 of 3,486 | CLI prompts and messages, approval prompts, gateway replies, platform messages, tips |
-| TUI | `locales/he.tui.yaml` | 1,331 of 1,356 | `hermes --tui`: status bar, composer, hotkey help, prompts |
-| Desktop | `locales/he.desktop.yaml` | 5,153 of 5,245 | Hermes Desktop, with the layout flipped to right-to-left |
+| Core | `locales/he.yaml` | 3,451 of 3,542 | CLI prompts and messages, approval prompts, gateway replies, platform messages, tips |
+| TUI | `locales/he.tui.yaml` | 1,427 of 1,451 | `hermes --tui`: status bar, composer, hotkey help, prompts |
+| Desktop | `locales/he.desktop.yaml` | 5,946 of 6,045 | Hermes Desktop in both the redesigned and the classic shell, with the layout flipped to right-to-left |
 
 Counts are against Hermes `main` at the commit named in each file's header. Anything the pack does not translate falls back to English, so a newer Hermes never shows a blank label.
 
@@ -39,6 +39,8 @@ What stays in English:
 - Commands, flags, config keys, environment variables, file paths and product names, so they still match what you type.
 - Answer letters the code matches on (`[o]`, `[s]`, `[a]`, `[d]` in approval prompts), and markers Hermes reads back.
 - A handful of Desktop and TUI labels whose English wording changes with an argument (Show/Hide, on/off). The pack format carries one wording per label, so those keep the correct English text instead of a Hebrew one that would be wrong half the time.
+- Parts of the redesigned Desktop shell that Hermes keeps outside its catalogs: the "Welcome to Hermes" home, the Settings home rows, Connections, Notifications, "This device", the usage-stats card and a few Appearance and Agents labels. They only exist in the languages Hermes bundles, so a language pack cannot reach them yet.
+- Lists in the catalogs, such as the rotating composer placeholders and the backup "keeps / replaces" lists. Language packs carry text only.
 
 ## Install
 
@@ -62,6 +64,7 @@ Nothing beyond adding text.
 ## Translation notes
 
 - Gender-neutral wording throughout: impersonal forms ("יש ל…", "אפשר ל…") and verbal nouns for buttons ("שמירה", "סגירה").
+- The Desktop uses the redesigned shell's names: צ׳אטים, סוכנים, שגרות, מכונות, ספרייה. A pack has one wording per label, so the classic shell shows the same names.
 - Terms: session = סשן, skill = מיומנות, plugin = תוסף, profile = פרופיל, provider = ספק, agent = סוכן, subagent = סוכן משנה.
 - Product names stay in Latin script, joined with a hyphen when Hebrew adds a prefix ("ה-backend", "ב-Stripe").
 - The Desktop catalog started from the Hebrew translation proposed in [hermes-agent#124840](https://github.com/NousResearch/hermes-agent/pull/124840), brought up to date with current Hermes.
