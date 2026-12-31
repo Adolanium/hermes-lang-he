@@ -51,14 +51,13 @@ hermes config set display.language he
 
 Restart a running gateway or TUI so it picks up the pack. In Desktop, pick **עברית** in the language switcher.
 
-The pack needs Hermes Agent 0.21.6 or later.
+The pack needs Hermes Agent 0.22.6 or later.
 
 ## What it does on your machine
 
 Nothing beyond adding text.
 
 - Three YAML catalogs and a manifest. No network calls, no files read outside its own folder, no shell commands, no background processes, no telemetry.
-- `__init__.py` exists only so Desktop's "Install from Git" accepts the pack ([hermes-agent#138118](https://github.com/NousResearch/hermes-agent/issues/138118)); its `register()` does nothing.
 - Installing the pack never changes your language. You opt in with `display.language`.
 
 ## Translation notes
